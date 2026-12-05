@@ -2,15 +2,12 @@
 
 @section('content')
     <!-- Page Header -->
-    <x-ui.page-header
-        title="Book Details"
-        description="Comprehensive information and document inspection for {{ $book->title }}."
-        :breadcrumbs="[
+    <x-ui.page-header title="Book Details"
+        description="Comprehensive information and document inspection for {{ $book->title }}." :breadcrumbs="[
             'Dashboard' => route('panel.dashboard'),
             'Books' => route('panel.books'),
-            $book->title => ''
-        ]"
-    >
+            $book->title => '',
+        ]">
         <x-slot:actions>
             <x-ui.button variant="primary" size="sm" icon="notepad-edit" href="{{ route('panel.books.edit', $book->id) }}">
                 Edit Book
@@ -65,6 +62,17 @@
                         </div>
                     </div>
 
+                    <!-- Published Date -->
+                    <div class="p-3.5 rounded-lg border border-border bg-muted/20">
+                        <span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
+                            Published Date
+                        </span>
+                        <div class="text-sm font-semibold text-foreground flex items-center gap-2">
+                            <i class="ki-filled ki-calendar-8 text-primary"></i>
+                            {{ $book->published_at ? $book->published_at->format('M d, Y') : '—' }}
+                        </div>
+                    </div>
+
                     <!-- Sell Count / Downloads -->
                     <div class="p-3.5 rounded-lg border border-border bg-muted/20">
                         <span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-1">
@@ -88,7 +96,8 @@
                     </div>
 
                     <!-- Status Switch -->
-                    <div class="p-3.5 rounded-lg border border-border bg-muted/20 sm:col-span-2 flex items-center justify-between">
+                    <div
+                        class="p-3.5 rounded-lg border border-border bg-muted/20 sm:col-span-2 flex items-center justify-between">
                         <div>
                             <span class="text-xs font-semibold text-muted-foreground uppercase tracking-wider block mb-0.5">
                                 Public Availability Status
@@ -98,13 +107,10 @@
                             </span>
                         </div>
                         <label class="inline-flex items-center gap-2.5 cursor-pointer">
-                            <input
-                                type="checkbox"
-                                class="kt-switch status-toggle"
-                                data-id="{{ $book->id }}"
-                                {{ $book->is_active ? 'checked' : '' }}
-                            />
-                            <span class="text-sm font-semibold status-label {{ $book->is_active ? 'text-green-600' : 'text-muted-foreground' }}">
+                            <input type="checkbox" class="kt-switch status-toggle" data-id="{{ $book->id }}"
+                                {{ $book->is_active ? 'checked' : '' }} />
+                            <span
+                                class="text-sm font-semibold status-label {{ $book->is_active ? 'text-green-600' : 'text-muted-foreground' }}">
                                 {{ $book->is_active ? 'Live / Published' : 'Draft Mode' }}
                             </span>
                         </label>
@@ -138,11 +144,13 @@
                 @if ($book->pdf_file)
                     <div class="flex flex-col gap-4">
                         <div class="p-4 rounded-xl border border-border bg-muted/30 flex items-center gap-3">
-                            <div class="size-11 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
+                            <div
+                                class="size-11 rounded-lg bg-red-500/10 text-red-600 flex items-center justify-center shrink-0">
                                 <i class="ki-filled ki-file text-2xl"></i>
                             </div>
                             <div class="flex flex-col min-w-0">
-                                <span class="text-sm font-semibold text-foreground truncate" title="{{ basename($book->pdf_file) }}">
+                                <span class="text-sm font-semibold text-foreground truncate"
+                                    title="{{ basename($book->pdf_file) }}">
                                     {{ basename($book->pdf_file) }}
                                 </span>
                                 <span class="text-xs text-muted-foreground">PDF Research Paper</span>
@@ -150,18 +158,16 @@
                         </div>
 
                         <div class="flex items-center gap-2">
-                            <a href="{{ asset($book->pdf_file) }}" target="_blank" class="kt-btn kt-btn-primary kt-btn-sm grow justify-center inline-flex items-center gap-2">
+                            <a href="{{ asset('uploads/pdfs/' . $book->pdf_file) }}" target="_blank"
+                                class="kt-btn kt-btn-primary kt-btn-sm grow justify-center inline-flex items-center gap-2">
                                 <i class="ki-filled ki-eye"></i>
                                 View in New Tab
                             </a>
-                            <a href="{{ asset($book->pdf_file) }}" download class="kt-btn kt-btn-outline kt-btn-sm inline-flex items-center gap-2">
+                            <a href="{{ asset('uploads/pdfs/' . $book->pdf_file) }}" download
+                                class="kt-btn kt-btn-outline kt-btn-sm inline-flex items-center gap-2">
                                 <i class="ki-filled ki-file-down"></i>
                                 Download
                             </a>
-                        </div>
-
-                        <div class="border border-border rounded-xl overflow-hidden mt-1">
-                            <iframe src="{{ asset($book->pdf_file) }}" class="w-full h-96 border-0"></iframe>
                         </div>
                     </div>
                 @else
@@ -170,7 +176,8 @@
                         <p class="text-sm font-medium text-foreground">No PDF attached</p>
                         <p class="text-xs text-muted-foreground mt-1">Edit this book to attach a PDF manuscript.</p>
                         <div class="mt-4">
-                            <x-ui.button variant="outline" size="sm" icon="notepad-edit" href="{{ route('panel.books.edit', $book->id) }}">
+                            <x-ui.button variant="outline" size="sm" icon="notepad-edit"
+                                href="{{ route('panel.books.edit', $book->id) }}">
                                 Attach Document
                             </x-ui.button>
                         </div>
@@ -185,7 +192,7 @@
 @section('scripts')
     <script>
         document.querySelectorAll('.status-toggle').forEach(toggle => {
-            toggle.addEventListener('change', function () {
+            toggle.addEventListener('change', function() {
                 const id = this.dataset.id;
                 const status = this.checked ? 1 : 0;
                 const el = this;
@@ -194,31 +201,32 @@
                 el.disabled = true;
 
                 fetch(`{{ url('panel/books') }}/${id}/status/${status}`, {
-                    method: 'GET',
-                    headers: {
-                        'X-Requested-With': 'XMLHttpRequest',
-                        'Accept': 'application/json',
-                    }
-                })
-                .then(res => res.json())
-                .then(data => {
-                    if (!data.success) {
-                        el.checked = !el.checked;
-                        alert(data.message || 'Failed to update status.');
-                    } else {
-                        if (label) {
-                            label.textContent = el.checked ? 'Live / Published' : 'Draft Mode';
-                            label.className = 'text-sm font-semibold status-label ' + (el.checked ? 'text-green-600' : 'text-muted-foreground');
+                        method: 'GET',
+                        headers: {
+                            'X-Requested-With': 'XMLHttpRequest',
+                            'Accept': 'application/json',
                         }
-                    }
-                })
-                .catch(() => {
-                    el.checked = !el.checked;
-                    alert('Server error. Please try again.');
-                })
-                .finally(() => {
-                    el.disabled = false;
-                });
+                    })
+                    .then(res => res.json())
+                    .then(data => {
+                        if (!data.success) {
+                            el.checked = !el.checked;
+                            alert(data.message || 'Failed to update status.');
+                        } else {
+                            if (label) {
+                                label.textContent = el.checked ? 'Live / Published' : 'Draft Mode';
+                                label.className = 'text-sm font-semibold status-label ' + (el.checked ?
+                                    'text-green-600' : 'text-muted-foreground');
+                            }
+                        }
+                    })
+                    .catch(() => {
+                        el.checked = !el.checked;
+                        alert('Server error. Please try again.');
+                    })
+                    .finally(() => {
+                        el.disabled = false;
+                    });
             });
         });
     </script>

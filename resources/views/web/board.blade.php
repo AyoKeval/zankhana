@@ -192,6 +192,7 @@
                     </div>
                     <div class="min-w-0">
                         <div class="flex items-center gap-2 flex-wrap mb-1">
+                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Designation:</span>
                             <span id="modalDesignationBadge"
                                 class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ugcOrange/10 text-ugcOrange border border-ugcOrange/20">
                                 Designation
@@ -201,6 +202,7 @@
                                 Board
                             </span>
                         </div>
+                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Name of Expert:</p>
                         <h2 id="modalName" class="text-xl sm:text-2xl font-bold text-gray-900 leading-tight truncate">
                             Member Name
                         </h2>
@@ -230,7 +232,7 @@
                             🏛️
                         </div>
                         <div>
-                            <p class="text-xs text-gray-500 font-medium">Institution / College</p>
+                            <p class="text-xs text-gray-500 font-medium">Name of Institution:</p>
                             <p id="modalInstitution" class="text-sm font-semibold text-gray-800 leading-snug"></p>
                         </div>
                     </div>
@@ -241,7 +243,7 @@
                             🎓
                         </div>
                         <div>
-                            <p class="text-xs text-gray-500 font-medium">Affiliated University</p>
+                            <p class="text-xs text-gray-500 font-medium">University Name:</p>
                             <p id="modalUniversity" class="text-sm font-semibold text-gray-800 leading-snug"></p>
                         </div>
                     </div>
@@ -249,11 +251,9 @@
 
                 <!-- Expertise / Subject Specialization -->
                 <div id="modalExpertiseRow" class="bg-gray-50/90 rounded-xl p-4 border border-gray-100">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Subject Expertise &
-                        Methodology</h4>
-                    <div class="flex items-center gap-2">
-                        <span class="size-2 rounded-full bg-ugcOrange"></span>
-                        <span id="modalExpertise" class="text-sm font-semibold text-gray-900"></span>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Subject / Area of Expertise:</h4>
+                    <div id="modalExpertise" class="text-sm font-semibold text-gray-900 leading-relaxed">
+                        <!-- Injected via JS -->
                     </div>
                 </div>
 
@@ -262,28 +262,67 @@
                     <div id="modalEmailRow"
                         class="bg-gray-50/90 rounded-xl p-4 border border-gray-100 flex flex-col justify-between">
                         <div>
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Email Address</h4>
-                            <a id="modalEmail" href=""
-                                class="text-sm font-bold text-ugcOrange hover:underline break-all flex items-center gap-1.5 mt-1">
-                                <span class="text-xs">✉</span>
-                                <span id="modalEmailText"></span>
-                            </a>
+                            <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">E-mail ID:</h4>
+                            <div id="modalEmailContainer" class="mt-1">
+                                <a id="modalEmail" href=""
+                                    class="text-sm font-bold text-ugcOrange hover:underline break-all flex items-center gap-1.5">
+                                    <span class="text-xs">✉</span>
+                                    <span id="modalEmailText"></span>
+                                </a>
+                            </div>
                         </div>
                     </div>
 
                     <div id="modalAddressRow" class="bg-gray-50/90 rounded-xl p-4 border border-gray-100">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Official Address</h4>
-                        <p id="modalAddress" class="text-xs text-gray-600 leading-relaxed mt-1"></p>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-1">Residential Address:</h4>
+                        <p id="modalAddress" class="text-xs text-gray-700 leading-relaxed mt-1"></p>
                     </div>
                 </div>
 
                 <!-- Academic Profiles & Research Links -->
                 <div id="modalProfilesRow"
                     class="bg-gradient-to-br from-orange-50/30 to-gray-50 rounded-xl p-4 border border-gray-100">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Academic & Research Links
-                    </h4>
-                    <div class="flex flex-wrap gap-2.5" id="modalProfilesContainer">
-                        <!-- Injected via JavaScript -->
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Academic & Research Links</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modalProfilesContainer">
+                        <!-- 1. Google Scholar Profile -->
+                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                                <span>🎓</span> Google Scholar Profile:
+                            </span>
+                            <div id="modalGoogleScholar" class="text-xs">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- 2. ResearchGate Profile -->
+                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                                <span>🟢</span> ResearchGate Profile:
+                            </span>
+                            <div id="modalResearchGate" class="text-xs">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- 3. Scopus ID -->
+                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                                <span>📚</span> Scopus ID:
+                            </span>
+                            <div id="modalScopus" class="text-xs">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
+
+                        <!-- 4. Other -->
+                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                                <span>🔗</span> Other:
+                            </span>
+                            <div id="modalOther" class="text-xs">
+                                <!-- Injected via JS -->
+                            </div>
+                        </div>
                     </div>
                 </div>
 
@@ -403,6 +442,17 @@
         // Initialize count on page load
         document.addEventListener('DOMContentLoaded', applyBoardFilter);
 
+        function isBlank(val) {
+            return !val || typeof val !== 'string' || val.trim() === '' || val.trim().toLowerCase() === 'null' || val.trim() === '-';
+        }
+
+        function formatVal(val) {
+            if (isBlank(val)) {
+                return '<span class="text-gray-400 font-normal">N/A</span>';
+            }
+            return val.trim();
+        }
+
         // Open Modal with Member Details
         function openMemberModal(id) {
             const member = membersData.find(m => m.id === id);
@@ -413,9 +463,9 @@
             const initial = cleanName.charAt(0) || member.name.charAt(0);
             document.getElementById('modalAvatar').textContent = initial;
 
-            // Name & Designation
-            document.getElementById('modalName').textContent = member.name;
-            document.getElementById('modalDesignationBadge').textContent = member.designation || 'Member';
+            // Name & Designation in Header
+            document.getElementById('modalName').textContent = isBlank(member.name) ? 'N/A' : member.name.trim();
+            document.getElementById('modalDesignationBadge').textContent = isBlank(member.designation) ? 'N/A' : member.designation.trim();
 
             // Board Type Label
             const typeLabels = {
@@ -423,100 +473,109 @@
                 'overseas': 'Overseas Board',
                 'advisory': 'Advisory Board',
                 'review': 'Review Committee',
-                'other': 'Academic Advisor'
+                'other': 'Other Experts'
             };
             document.getElementById('modalBoardTypeBadge').textContent = typeLabels[member.board_type] || member.board_type;
 
-            // Institution
-            document.getElementById('modalInstitution').textContent = member.institution || '—';
+            // Name of Institution
+            document.getElementById('modalInstitution').innerHTML = formatVal(member.institution);
 
-            // University
-            const univRow = document.getElementById('modalUniversityRow');
-            if (member.university) {
-                document.getElementById('modalUniversity').textContent = member.university;
-                univRow.classList.remove('hidden');
+            // University Name
+            document.getElementById('modalUniversity').innerHTML = formatVal(member.university);
+
+            // Subject / Area of Expertise
+            const expContainer = document.getElementById('modalExpertise');
+            if (!isBlank(member.expertise)) {
+                expContainer.innerHTML = `
+                    <div class="flex items-center gap-2">
+                        <span class="size-2 rounded-full bg-ugcOrange shrink-0"></span>
+                        <span>${member.expertise.trim()}</span>
+                    </div>
+                `;
             } else {
-                univRow.classList.add('hidden');
+                expContainer.innerHTML = '<span class="text-gray-400 font-normal">N/A</span>';
             }
 
-            // Expertise
-            const expRow = document.getElementById('modalExpertiseRow');
-            if (member.expertise) {
-                document.getElementById('modalExpertise').textContent = member.expertise;
-                expRow.classList.remove('hidden');
+            // E-mail ID
+            const emailContainer = document.getElementById('modalEmailContainer');
+            if (!isBlank(member.email)) {
+                const email = member.email.trim();
+                emailContainer.innerHTML = `
+                    <a id="modalEmail" href="mailto:${email}" class="text-sm font-bold text-ugcOrange hover:underline break-all flex items-center gap-1.5">
+                        <span class="text-xs">✉</span>
+                        <span id="modalEmailText">${email}</span>
+                    </a>
+                `;
             } else {
-                expRow.classList.add('hidden');
+                emailContainer.innerHTML = '<span class="text-gray-400 font-normal text-xs sm:text-sm">N/A</span>';
             }
 
-            // Email
-            const emailRow = document.getElementById('modalEmailRow');
-            if (member.email) {
-                document.getElementById('modalEmail').href = 'mailto:' + member.email;
-                document.getElementById('modalEmailText').textContent = member.email;
-                emailRow.classList.remove('hidden');
-            } else {
-                emailRow.classList.add('hidden');
-            }
+            // Residential Address
+            document.getElementById('modalAddress').innerHTML = formatVal(member.address);
 
-            // Address
-            const addrRow = document.getElementById('modalAddressRow');
-            if (member.address) {
-                document.getElementById('modalAddress').textContent = member.address;
-                addrRow.classList.remove('hidden');
-            } else {
-                addrRow.classList.add('hidden');
-            }
-
-            // Research Profiles & Links
-            const profilesContainer = document.getElementById('modalProfilesContainer');
-            const profilesRow = document.getElementById('modalProfilesRow');
-            profilesContainer.innerHTML = '';
-            let hasProfiles = false;
-
-            // Google Scholar
-            if (member.google_scholar) {
-                hasProfiles = true;
-                if (member.google_scholar.startsWith('http')) {
-                    profilesContainer.innerHTML += `
-                        <a href="${member.google_scholar}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 text-xs font-semibold transition">
-                            <span>🎓 Google Scholar</span>
+            // --- Academic & Research Links (id="modalProfilesRow") ---
+            // 1. Google Scholar Profile
+            const gsContainer = document.getElementById('modalGoogleScholar');
+            if (!isBlank(member.google_scholar)) {
+                const gs = member.google_scholar.trim();
+                if (gs.startsWith('http')) {
+                    gsContainer.innerHTML = `
+                        <a href="${gs}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 hover:bg-blue-100 border border-blue-200 text-xs font-semibold transition">
+                            <span>Google Scholar Profile</span>
                             <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                         </a>
                     `;
                 } else {
-                    profilesContainer.innerHTML += `
-                        <span class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium">
-                            <span>🎓 Scholar ID: ${member.google_scholar}</span>
+                    gsContainer.innerHTML = `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-blue-50 text-blue-700 border border-blue-200 text-xs font-medium">
+                            <span>${gs}</span>
                         </span>
                     `;
                 }
+            } else {
+                gsContainer.innerHTML = '<span class="text-gray-400 font-normal">N/A</span>';
             }
 
-            // ResearchGate
-            if (member.researchgate) {
-                hasProfiles = true;
-                profilesContainer.innerHTML += `
-                    <a href="${member.researchgate}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 text-xs font-semibold transition">
-                        <span>🟢 ResearchGate</span>
-                        <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
-                    </a>
-                `;
+            // 2. ResearchGate Profile
+            const rgContainer = document.getElementById('modalResearchGate');
+            if (!isBlank(member.researchgate)) {
+                const rg = member.researchgate.trim();
+                if (rg.startsWith('http')) {
+                    rgContainer.innerHTML = `
+                        <a href="${rg}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 hover:bg-teal-100 border border-teal-200 text-xs font-semibold transition">
+                            <span>ResearchGate Profile</span>
+                            <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+                        </a>
+                    `;
+                } else {
+                    rgContainer.innerHTML = `
+                        <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-teal-50 text-teal-700 border border-teal-200 text-xs font-medium">
+                            <span>${rg}</span>
+                        </span>
+                    `;
+                }
+            } else {
+                rgContainer.innerHTML = '<span class="text-gray-400 font-normal">N/A</span>';
             }
 
-            // Scopus ID
-            if (member.scopus_id) {
-                hasProfiles = true;
-                profilesContainer.innerHTML += `
-                    <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold">
-                        <span>📚 Scopus ID: ${member.scopus_id}</span>
+            // 3. Scopus ID
+            const scopusContainer = document.getElementById('modalScopus');
+            if (!isBlank(member.scopus_id)) {
+                const scopus = member.scopus_id.trim();
+                scopusContainer.innerHTML = `
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-amber-50 text-amber-800 border border-amber-200 text-xs font-semibold font-mono">
+                        <span>${scopus}</span>
                     </span>
                 `;
+            } else {
+                scopusContainer.innerHTML = '<span class="text-gray-400 font-normal">N/A</span>';
             }
 
-            // Other Academic Links or Annotations
-            if (member.other) {
-                hasProfiles = true;
+            // 4. Other
+            const otherContainer = document.getElementById('modalOther');
+            if (!isBlank(member.other)) {
                 const items = member.other.split(',');
+                let otherHtml = '<div class="flex flex-wrap gap-1.5">';
                 items.forEach(item => {
                     const str = item.trim();
                     if (!str) return;
@@ -532,26 +591,24 @@
                             url = remainder;
                         }
 
-                        profilesContainer.innerHTML += `
-                            <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-orange-50 text-ugcOrange hover:bg-orange-100 border border-orange-200 text-xs font-semibold transition">
+                        otherHtml += `
+                            <a href="${url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-orange-50 text-ugcOrange hover:bg-orange-100 border border-orange-200 text-xs font-semibold transition">
                                 <span>🔗 ${label}</span>
                                 <svg class="size-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
                             </a>
                         `;
                     } else {
-                        profilesContainer.innerHTML += `
-                            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-gray-100 text-gray-700 border border-gray-200 text-xs font-medium">
+                        otherHtml += `
+                            <span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-gray-100 text-gray-700 border border-gray-200 text-xs font-medium">
                                 <span>🏷️ ${str}</span>
                             </span>
                         `;
                     }
                 });
-            }
-
-            if (hasProfiles) {
-                profilesRow.classList.remove('hidden');
+                otherHtml += '</div>';
+                otherContainer.innerHTML = otherHtml;
             } else {
-                profilesRow.classList.add('hidden');
+                otherContainer.innerHTML = '<span class="text-gray-400 font-normal">N/A</span>';
             }
 
             // Display Modal with animation

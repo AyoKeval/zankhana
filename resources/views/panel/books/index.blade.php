@@ -59,7 +59,7 @@
                         <th class="py-3.5 px-4">Category</th>
                         <th class="py-3.5 px-4 text-center">Status</th>
                         <th class="py-3.5 px-4 text-center">Downloads</th>
-                        <th class="py-3.5 px-4">Created Date</th>
+                        <th class="py-3.5 px-4">Published</th>
                         <th class="py-3.5 px-4 text-end">Actions</th>
                     </tr>
                 </thead>
@@ -113,9 +113,11 @@
                                 {{ number_format($book->sell_count ?? 0) }}
                             </td>
 
-                            <!-- Created Date -->
+                            <!-- Published Date -->
                             <td class="py-3.5 px-4 text-xs text-muted-foreground whitespace-nowrap">
-                                {{ $book->created_at ? $book->created_at->format('d M, Y') : '—' }}
+                                <div class="font-medium text-foreground">
+                                    {{ $book->published_at ? $book->published_at->format('d M, Y') : ($book->created_at ? $book->created_at->format('d M, Y') : '—') }}
+                                </div>
                             </td>
 
                             <!-- Actions -->

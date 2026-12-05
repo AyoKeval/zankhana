@@ -34,6 +34,93 @@ Versions follow the format: **`1.MM.DD`** where:
 
 ---
 
+### [Version 1.11.15] (Custom HTTP & Database Error Handling System)
+
+#### 🎯 Highlights:
+1. **Database Failure & Connection Exception Interception:**
+   - **Where:** `bootstrap/app.php` & `resources/views/error/db.blade.php`
+   - **What:**
+     - Registered custom exception render callbacks in `bootstrap/app.php` for `\Illuminate\Database\QueryException`, `\PDOException`, and `HttpExceptionInterface`.
+     - When MySQL is turned off or connection is refused, the application intercepts the crash before debug stack traces (Ignition) are displayed, serving a clean, professional, user-facing **Database Server Unavailable** page with HTTP 500 status.
+     - For API / JSON requests (`$request->expectsJson()`), returns structured JSON error payloads instead of unhandled crash responses.
+     - Includes actionable troubleshooting guidance for administrators (service status, port 3306, `.env` credentials) with collapsible technical traces when `APP_DEBUG=true`.
+
+2. **Complete Suite of Academic Error Pages by Status Code:**
+   - **Where:** `resources/views/error/`
+   - **What:** Designed and built a dedicated error view suite matching the UGC-Orange (`#f37021`) academic journal design language:
+     - `layout.blade.php`: Shared responsive master layout with inline fallback styling, journal branding (Zankhana International E-Journal, ISSN: 2350-0271), dynamic status watermark, action buttons ("Return to Homepage", "Try Again / Reload", "Go Back"), and publisher attribution.
+     - `404.blade.php`: **Page Not Found • Lost in Space** with cosmic academic illustration and quick links to publications and editorial board.
+     - `500.blade.php`: **Internal Server Error** with gear/server alert graphics and graceful user messaging.
+     - `db.blade.php` & `database.blade.php`: **Database Server Unavailable** with retry triggers and local connection guidance.
+     - `403.blade.php`: **Access Forbidden • Restricted Area** with shield lock graphics and administrator sign-in links.
+     - `419.blade.php`: **Page Expired • Session Timeout** with refresh and continue buttons.
+     - `503.blade.php`: **Service Unavailable • Scheduled Maintenance** with platform upgrade messaging.
+     - `429.blade.php`: **Too Many Requests • Rate Limit Exceeded** with rate protection notice.
+   - Clean, unified single-directory architecture in `resources/views/error/` mapped directly in `bootstrap/app.php`.
+
+3. **Dynamic Application Versioning (`APP_VERSION` in `.env`):**
+   - **Where:** `config/app.php`, `.env`, `resources/views/layouts/panel/footer.blade.php`, `resources/views/layouts/web/footer.blade.php`, `resources/views/error/layout.blade.php`
+   - **What:**
+     - Registered `'version' => env('APP_VERSION', '1.0.0')` in `config/app.php`.
+     - Replaced all hardcoded static version strings with dynamic `config('app.version')`.
+     - Changing `APP_VERSION` in `.env` now instantly and centrally updates the version number displayed across the admin panel footer badge, public website footer, and error page layouts.
+
+4. **Complete Editorial Board Member Modal with Universal "N/A" Fallback:**
+   - **Where:** `resources/views/web/board.blade.php`
+   - **What:**
+     - Restructured the member detail modal to present all 11 scholar profile fields with structured labels and clear typography.
+     - Never hides profile rows or cards when values are blank; instead displays a clean muted `N/A` fallback for any missing value.
+     - Displays all 4 academic identifiers under the dedicated **Academic & Research Links** (`#modalProfilesRow`):
+       1. **Google Scholar Profile** (direct link with icon or `N/A`)
+       2. **ResearchGate Profile** (direct link with badge or `N/A`)
+       3. **Scopus ID** (monospace identifier badge or `N/A`)
+       4. **Other** (comma-separated profile links/tags or `N/A`)
+     - Accurately renders Name of Expert, Designation, Name of Institution, University Name, Subject / Area of Expertise, E-mail ID (mailto link), and Residential Address.
+
+5. **Added `published_at` (Date) Column & Admin Date Picker to Books:**
+   - **Where:** `database/migrations/2026_11_15_113329_add_published_at_to_tbl_books_table.php`, `app/Models/Book.php`, `app/Http/Controllers/Panel/BookController.php`, `resources/views/panel/books/create.blade.php`, `resources/views/panel/books/edit.blade.php`, `resources/views/panel/books/show.blade.php`, `resources/views/panel/books/index.blade.php`, & `resources/views/web/books.blade.php`
+   - **What:**
+     - Created and executed a dedicated migration adding a `date` column `published_at` positioned directly after `is_del` in `tbl_books`.
+     - Updated `App\Models\Book` with `$fillable` inclusion and `'published_at' => 'date'` cast.
+     - Added an interactive **Published Date** date picker (`<x-ui.input type="date" icon="calendar-8">`) in both the Add Book (`panel/books/create`) and Edit Book (`panel/books/edit`) forms, paired alongside the Publication Category for a balanced 2-column layout. Defaults to current date on creation.
+     - Displayed the publication date on the manuscript detail page (`panel/books/show`) and in the panel books table (`panel/books/index`).
+     - Wired the public book catalog sorting (`web/books.blade.php`) to use `published_at`.
+
+6. **UUID v4 File Naming with `CommonService`:**
+   - **Where:** `app/Services/CommonService.php` & `app/Http/Controllers/Panel/BookController.php`
+   - **What:**
+     - Injected `App\Services\CommonService` via constructor dependency injection into `BookController`.
+     - Replaced legacy `md5(uniqid())` PDF file naming with RFC 4122 compliant UUID v4 generation via `$this->commonService->generateUUID()`.
+
+7. **Dedicated `FileUploadService` & Global Helper Functions:**
+   - **Where:** `app/Services/FileUploadService.php`, `app/Helpers/helpers.php`, `composer.json`, & `app/Http/Controllers/Panel/BookController.php`
+   - **What:**
+     - Created `App\Services\FileUploadService` containing reusable business logic for handling uploads (`upload`, `delete`, `replace`, `exists`, `getUrl`, `getSize`) using injected `CommonService` for unique UUID filenames.
+     - Refactored `BookController@store` to delegate PDF storage and old file replacement to `FileUploadService`.
+     - Created `app/Helpers/helpers.php` for lightweight global utility functions (`app_version()`, `format_bytes()`, `format_date()`, `is_blank_value()`) and autoloaded via `composer.json`.
+
+8. **Dynamic Database-Driven Issue & Volume Archive with Publication Counters:**
+   - **Where:** `resources/views/web/partials/issue-sidebar.blade.php`, `resources/views/web/home.blade.php`, `resources/views/web/books.blade.php`, `app/Models/Book.php`, & `app/Http/Controllers/Web/BookController.php`
+   - **What:**
+     - Replaced hardcoded `$startYear = 2012` and `$currentYear = (int) date('Y')` with a direct SQL aggregate query against `tbl_books`:
+       ```sql
+       SELECT
+           YEAR(published_at) AS year,
+           MONTH(published_at) AS month,
+           COUNT(*) AS total_books
+       FROM tbl_books
+       WHERE is_del = 0 AND is_active = 1 AND published_at IS NOT NULL
+       GROUP BY YEAR(published_at), MONTH(published_at)
+       ORDER BY year ASC, month ASC;
+       ```
+     - Formulated a dynamic `$years` array containing only the publication years present in `tbl_books` (e.g., `[1923, 1924, 1925, 2026]`), eliminating empty decade spans while accurately reflecting the catalog.
+     - Formatted and mapped publication counts:
+       - Each Volume accordion header displays its annual total: `Volume {index} - year {YYYY} ({volTotal})`.
+       - Each monthly issue displays its real total book count formatted in two digits: `Issue {1-12} ({count})`.
+     - Wired the catalog filter in `BookController@index` to query by `year` and `month` or `volume` and `issue`, with active filter chips and clear triggers.
+
+---
+
 ### [Version 1.11.08] (Documentation Directory Reorganization & Editorial Board Table with Live Filter)
 
 #### 🎯 Highlights:
@@ -311,10 +398,15 @@ booknest/
 │   │       ├── NoCacheMiddleware.php             # Prevents back-button browser caching on protected pages
 │   │       ├── PanelMiddleware.php               # Admin authentication and session guard
 │   │       └── WebMiddleware.php                 # Web group core middleware
-│   └── Models/
-│       ├── Book.php                              # Publication/Article model (title, author, category, pdf, sell_count, is_active)
-│       ├── EditorialBoard.php                    # Editorial board member model (name, designation, institution, board_type, profiles)
-│       └── User.php                              # Administrative user model
+│   ├── Helpers/
+│   │   └── helpers.php                           # Global utility functions (format_bytes, format_date, app_version)
+│   ├── Models/
+│   │   ├── Book.php                              # Publication/Article model (title, author, category, pdf, sell_count, is_active)
+│   │   ├── EditorialBoard.php                    # Editorial board member model (name, designation, institution, board_type, profiles)
+│   │   └── User.php                              # Administrative user model
+│   └── Services/
+│       ├── CommonService.php                     # General utility service (UUID v4 generator)
+│       └── FileUploadService.php                 # Reusable file upload, replacement, deletion, and validation logic
 ├── bootstrap/
 │   └── app.php                                   # Application configuration, routing setup (web, panel, console), and middleware aliases
 ├── database/
@@ -325,7 +417,8 @@ booknest/
 │   │   ├── 2026_05_13_100755_create_tbl_books_table.php
 │   │   ├── 2026_05_13_100940_create_tbl_contact_messages_table.php
 │   │   ├── 2026_06_07_155254_add_user_fields_to_tbl_users_table.php
-│   │   └── 2026_11_07_183626_create_tbl_editorial_board_table.php
+│   │   ├── 2026_11_07_183626_create_tbl_editorial_board_table.php
+│   │   └── 2026_11_15_113329_add_published_at_to_tbl_books_table.php
 │   └── seeders/                                  # Seeders:
 │       ├── DatabaseSeeder.php                    # Master seeder caller
 │       ├── TblBooksSeeder.php                    # Seeds research books and publications
@@ -370,6 +463,15 @@ booknest/
 │       │       ├── select.blade.php              # <x-ui.select> (dropdown form control)
 │       │       ├── stat-card.blade.php           # <x-ui.stat-card> (KPI metric counters with KeenIcon)
 │       │       └── switch.blade.php              # <x-ui.switch> (toggle switches)
+│       ├── error/                                # HTTP & Exception Status Error Pages:
+│       │   ├── layout.blade.php                  # Master academic error layout with UGC-orange styling
+│       │   ├── 404.blade.php                     # Page Not Found / Lost in Space
+│       │   ├── 500.blade.php                     # Internal Server Error
+│       │   ├── db.blade.php / database.blade.php # Database Not Found / Connection Unavailable
+│       │   ├── 403.blade.php                     # Access Forbidden / Restricted Area
+│       │   ├── 419.blade.php                     # Page Expired / CSRF Security Token Timeout
+│       │   ├── 503.blade.php                     # Service Unavailable / Scheduled Maintenance
+│       │   └── 429.blade.php                     # Too Many Requests / Rate Limit Exceeded
 │       ├── layouts/                              # Master site and panel layouts:
 │       │   ├── auth.blade.php                    # Minimal authentication layout for sign-in
 │       │   ├── panel.blade.php                   # Master Metronic v9.4.6 Demo 6 admin panel layout

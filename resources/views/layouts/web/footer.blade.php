@@ -40,7 +40,10 @@
             <p class="mt-4 text-xs font-medium text-ugcOrange">Powered & Designed by AyoSoftech</p>
         </div>
     </div>
-    <div class="text-center text-xs mt-8 pt-6 border-t border-gray-800 font-medium">
-        &copy; 2026 Zankhana International E-Journal. All Rights Reserved.
+    <div
+        class="text-center text-xs mt-8 pt-6 border-t border-gray-800 font-medium flex flex-col sm:flex-row items-center justify-center gap-2">
+        <span>&copy; {{ date('Y') }} Zankhana International E-Journal. All Rights Reserved.</span>
+        <span class="hidden sm:inline text-gray-600">•</span>
+        <span class="text-gray-400">v{{ config('app.version') }}</span>
     </div>
 </footer>

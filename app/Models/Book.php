@@ -15,8 +15,54 @@ class Book extends Model
         'pdf_file',
         'is_active',
         'sell_count',
+        'published_at',
         'ip_address'
     ];
+
+    /**
+     * Get the attributes that should be cast.
+     *
+     * @return array<string, string>
+     */
+    protected function casts(): array
+    {
+        return [
+            'published_at' => 'date',
+        ];
+    }
+
+    /**
+     * Get the publication volume number (Year - 2011).
+     */
+    public function getVolumeAttribute(): int
+    {
+        if (isset($this->attributes['volume']) && !empty($this->attributes['volume'])) {
+            return (int) $this->attributes['volume'];
+        }
+
+        if ($this->published_at) {
+            $year = (int) $this->published_at->format('Y');
+            return max(1, $year - 2011);
+        }
+
+        return 1;
+    }
+
+    /**
+     * Get the publication issue number (Month 1-12).
+     */
+    public function getIssueAttribute(): int
+    {
+        if (isset($this->attributes['issue']) && !empty($this->attributes['issue'])) {
+            return (int) $this->attributes['issue'];
+        }
+
+        if ($this->published_at) {
+            return (int) $this->published_at->format('n');
+        }
+
+        return 1;
+    }
 
     protected static function booted()
     {

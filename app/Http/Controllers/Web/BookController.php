@@ -8,13 +8,47 @@ use App\Models\Book;
 
 class BookController extends Controller
 {
-    public function index()
+    public function index(Request $request)
     {
-        $books = Book::orderBy('title', 'asc')->get();
+        $query = Book::where('is_active', 1);
+
+        $selectedYear = $request->query('year');
+        $selectedMonth = $request->query('month');
+        $selectedVolume = $request->query('volume');
+        $selectedIssue = $request->query('issue');
+
+        if ($selectedYear) {
+            $query->whereYear('published_at', (int) $selectedYear);
+        } elseif ($selectedVolume) {
+            $year = 2011 + (int) $selectedVolume;
+            if ((int) $selectedVolume === 1) {
+                $query->where(function ($q) use ($year) {
+                    $q->whereYear('published_at', $year)
+                        ->orWhereYear('published_at', '<', $year);
+                });
+            } else {
+                $query->whereYear('published_at', $year);
+            }
+        }
+
+        if ($selectedMonth) {
+            $query->whereMonth('published_at', (int) $selectedMonth);
+        } elseif ($selectedIssue) {
+            $query->whereMonth('published_at', (int) $selectedIssue);
+        }
+
+        $books = $query->orderBy('published_at', 'desc')
+            ->orderBy('title', 'asc')
+            ->get();
 
         return view('web.books', [
             'books' => $books,
-            'pageTitle' => 'Books'
+            'pageTitle' => 'Research Archive & Download',
+            'selectedYear' => $selectedYear,
+            'selectedMonth' => $selectedMonth,
+            'selectedVolume' => $selectedVolume,
+            'selectedIssue' => $selectedIssue,
+            'totalAllBooks' => Book::where('is_active', 1)->count(),
         ]);
     }
 

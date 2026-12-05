@@ -1,8 +1,8 @@
 @php
     $navLinks = [
         ['label' => 'Home', 'url' => url('home'), 'pattern' => 'home'],
-        ['label' => 'Book', 'url' => url('book'), 'pattern' => 'book*'],
         ['label' => 'About Us', 'url' => url('about-us'), 'pattern' => 'about-us'],
+        ['label' => 'Download', 'url' => url('book'), 'pattern' => 'book*'],
         [
             'label' => 'Guidelines',
             'url' => '#',

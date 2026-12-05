@@ -15,7 +15,7 @@
     </x-ui.page-header>
 
     <!-- KPI Metric Cards Grid -->
-    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+    <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 mt-4 mb-4">
         @foreach ($cards as $card)
             <x-ui.stat-card :title="$card['title']" :value="$card['value']" :icon="$card['icon']" :color="$card['color']" :badge="$card['badge'] ?? null"
                 :sub="$card['sub'] ?? null" />
@@ -23,11 +23,11 @@
     </div>
 
     <!-- Quick Overview & Actions Grid -->
-    <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+    <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 mt-4 mb-4">
         <!-- Journal Info Card -->
         <div class="lg:col-span-2">
             <x-ui.card title="Journal Overview" description="Official credentials and operational details">
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mb-4">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-4 mb-4">
                     <div class="p-3.5 rounded-lg border border-border bg-muted/30">
                         <span class="text-xs text-muted-foreground uppercase tracking-wider font-semibold">ISSN
                             (Online)</span>

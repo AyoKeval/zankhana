@@ -94,6 +94,9 @@
         <!-- Right Sidebar (Width ~3 cols) -->
         <aside class="lg:col-span-3 space-y-6">
 
+            <!-- Issue Archive Widget -->
+            {{-- @include('web.partials.issue-sidebar') --}}
+
             <!-- Editorial Board -->
             <div class="bg-white rounded border border-gray-200 shadow-sm p-4">
                 <h3 class="font-bold text-gray-800 mb-3 uppercase text-sm border-b pb-2">Editorial Board</h3>

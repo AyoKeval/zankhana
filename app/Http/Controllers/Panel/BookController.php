@@ -4,10 +4,16 @@ namespace App\Http\Controllers\Panel;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
+use App\Services\CommonService;
+use App\Services\FileUploadService;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
+    public function __construct(
+        protected CommonService $commonService,
+        protected FileUploadService $fileUploadService
+    ) {}
     /**
      * Display a listing of the resource.
      */
@@ -57,6 +63,7 @@ class BookController extends Controller
             'title' => 'required|string|max:255',
             'author' => 'required|string|max:255',
             'category' => 'required|in:article,volume',
+            'published_at' => 'nullable|date',
             'pdf_file' => ($id == 0 ? 'required|' : 'nullable|') . 'file|mimes:pdf|max:20480',
         ]);
 
@@ -65,22 +72,24 @@ class BookController extends Controller
             'title' => ucwords(strtolower($request->input('title'))),
             'author' => ucwords(strtolower($request->input('author'))),
             'category' => strtolower($request->input('category')),
+            'published_at' => $request->filled('published_at') ? $request->input('published_at') : now()->toDateString(),
         ];
 
-        // Handle PDF upload
+        // Handle PDF upload via FileUploadService
         if ($request->hasFile('pdf_file') && $request->file('pdf_file')->isValid()) {
-            $uploadPath = public_path('uploads/pdfs');
-
-            if (!is_dir($uploadPath)) {
-                mkdir($uploadPath, 0777, true);
+            if ($id != 0) {
+                $existingBook = Book::find($id);
+                $data['pdf_file'] = $this->fileUploadService->replace(
+                    $request->file('pdf_file'),
+                    $existingBook?->pdf_file,
+                    'uploads/pdfs'
+                );
+            } else {
+                $data['pdf_file'] = $this->fileUploadService->upload(
+                    $request->file('pdf_file'),
+                    'uploads/pdfs'
+                );
             }
-
-            $file = $request->file('pdf_file');
-            $encryptedName = md5(uniqid()) . '.' . $file->getClientOriginalExtension();
-
-            $file->move($uploadPath, $encryptedName);
-
-            $data['pdf_file'] = $encryptedName;
         }
 
         // IP Address
@@ -121,6 +130,7 @@ class BookController extends Controller
             'category',
             'pdf_file',
             'sell_count',
+            'published_at',
             'created_at',
             'updated_at',
             'ip_address'

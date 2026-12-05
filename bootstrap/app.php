@@ -25,5 +25,47 @@ return Application::configure(basePath: dirname(__DIR__))
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {
-        //
+        // Intercept database query and connection exceptions (e.g. MySQL turned off or refused)
+        $exceptions->render(function (\Illuminate\Database\QueryException $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'status' => 500,
+                    'error' => 'Database Connection Error',
+                    'message' => 'Unable to establish connection to the database server.',
+                ], 500);
+            }
+
+            return response()->view('error.db', [
+                'exception' => $e,
+            ], 500);
+        });
+
+        // Intercept low-level PDO exceptions
+        $exceptions->render(function (\PDOException $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return response()->json([
+                    'status' => 500,
+                    'error' => 'Database Connection Error',
+                    'message' => 'Unable to establish connection to the database server.',
+                ], 500);
+            }
+
+            return response()->view('error.db', [
+                'exception' => $e,
+            ], 500);
+        });
+
+        // Render HTTP status exceptions (404, 500, 403, 419, 503, 429) using resources/views/error/{status}.blade.php
+        $exceptions->render(function (\Symfony\Component\HttpKernel\Exception\HttpExceptionInterface $e, \Illuminate\Http\Request $request) {
+            if ($request->expectsJson() || $request->is('api/*')) {
+                return null;
+            }
+
+            $status = $e->getStatusCode();
+            if (view()->exists("error.{$status}")) {
+                return response()->view("error.{$status}", [
+                    'exception' => $e,
+                ], $status, $e->getHeaders());
+            }
+        });
     })->create();

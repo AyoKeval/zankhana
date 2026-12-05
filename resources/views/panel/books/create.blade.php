@@ -36,7 +36,7 @@
                     </div>
 
                     <!-- Author Name -->
-                    <div>
+                    <div class="md:col-span-2">
                         <x-ui.input
                             label="Author Name(s)"
                             name="author"
@@ -61,6 +61,20 @@
                             <option value="article">Article (Individual Paper)</option>
                             <option value="volume">Volume (Full Edition)</option>
                         </x-ui.select>
+                    </div>
+
+                    <!-- Published Date -->
+                    <div>
+                        <x-ui.input
+                            label="Published Date"
+                            name="published_at"
+                            id="published_at"
+                            type="date"
+                            icon="calendar-8"
+                            :value="old('published_at', date('Y-m-d'))"
+                            :required="true"
+                            help="Official date on which this manuscript is published."
+                        />
                     </div>
 
                     <!-- PDF Upload -->

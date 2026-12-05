@@ -12,7 +12,7 @@
                 <a class="hover:text-primary transition" href="{{ route('home') }}" target="_blank">Home</a>
                 <a class="hover:text-primary transition" href="{{ route('aboutUs') }}" target="_blank">About</a>
                 <a class="hover:text-primary transition" href="{{ route('contact') }}" target="_blank">Support</a>
-                <span class="kt-badge kt-badge-sm kt-badge-mono kt-badge-outline">v1.11.01</span>
+                <span class="kt-badge kt-badge-sm kt-badge-mono kt-badge-outline">v{{ config('app.version') }}</span>
             </div>
         </div>
     </div>
