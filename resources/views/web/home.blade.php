@@ -4,7 +4,7 @@
     <main id="main-content" class="flex-grow max-w-7xl mx-auto px-4 w-full py-6 grid grid-cols-1 lg:grid-cols-12 gap-6">
 
         <!-- Center Main Content (Width ~6 cols) -->
-        <section class="lg:col-span-9 space-y-6">
+        <section class="lg:col-span-9 space-y-4">
             <!-- Hero Announcement Area -->
             <div class="bg-white rounded border border-gray-200 shadow-sm overflow-hidden">
                 <div class="p-6 sm:p-8">
@@ -92,7 +92,7 @@
         </section>
 
         <!-- Right Sidebar (Width ~3 cols) -->
-        <aside class="lg:col-span-3 space-y-6">
+        <aside class="lg:col-span-3 space-y-4">
 
             <!-- Issue Archive Widget -->
             {{-- @include('web.partials.issue-sidebar') --}}

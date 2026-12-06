@@ -34,6 +34,68 @@ Versions follow the format: **`1.MM.DD`** where:
 
 ---
 
+### [Version 1.12.05] (Shared Sidebars, Download Category Dropdown, Advisory Board & Color Palette)
+
+#### 🎯 Highlights:
+1. **Shared Privacy & Policy Sidebar Partial (`aside.blade.php`):**
+   - **Where:** `resources/views/web/privacy/aside.blade.php`, `resources/views/web/privacy/plagiarism-policy.blade.php`, `resources/views/web/privacy/publication-ethics.blade.php`, & `resources/views/web/privacy/copyright-policy.blade.php`
+   - **What:**
+     - Extracted the duplicated `<aside>` sidebar from all three policy views into a single shared partial `web.privacy.aside`.
+     - Dynamically highlights the active policy link based on `$activePolicy` (falling back to `request()->route('page')`), maps the corresponding downloadable policy PDF, and renders the Journal Details summary card with configurable `$emailLabel`.
+
+2. **Updated Plagiarism Policy Content from Official Text Specification:**
+   - **Where:** `resources/views/web/privacy/plagiarism-policy.blade.php` (sourced from `private/text/Plagiarism Policy.txt`)
+   - **What:**
+     - Updated the overview banner to reflect **ZANKHANA International E-Journal**'s commitment to academic integrity, originality, and editorial screening for plagiarism, inappropriate text similarities, duplicate publication, and academic misconduct.
+     - Restructured the policy into 6 sections matching the official document:
+       1. **Plagiarism Screening**
+       2. **Similarity Assessment**
+       3. **Author Responsibility** (5-point checklist)
+       4. **Similarity Threshold**
+       5. **Revision and Rejection** (4 editorial actions with link to Publication Ethics Policy)
+       6. **Editorial Decision**
+
+3. **Added National Advisory Board Members (`board_type = advisory`):**
+   - **Where:** `database/seeders/TblEditorialBoardSeeder.php` & `tbl_editorial_board` table
+   - **What:**
+     - Imported all 8 scholars from `private/text/NATIONAL ADVISORY BOARD.txt` into `TblEditorialBoardSeeder.php` with `board_type = 'advisory'` (names, designations, institutions, universities, and emails).
+     - Made `TblEditorialBoardSeeder::run()` idempotent by checking `name` and `board_type` before inserting so existing records are preserved without duplication.
+     - Seeded the database (`tbl_editorial_board` now holds `28` total active scholars: `20` `editorial` + `8` `advisory`).
+
+4. **Download Dropdown Menu & Category Routes (`Article` / `Volume`):**
+   - **Where:** `resources/views/layouts/web/navbar.blade.php`, `routes/web.php`, `app/Http/Controllers/Web/BookController.php`, `resources/views/web/books.blade.php`, & `resources/views/web/partials/issue-sidebar.blade.php`
+   - **What:**
+     - Converted the top **Download** menu item into a dropdown containing **Article** (`/book/article`) and **Volume** (`/book/volume`) links.
+     - Registered `Route::get('/book/{type}', [BookController::class, 'index'])->whereIn('type', ['article', 'volume'])->name('book')` before `/book/{any}` (`book.show`).
+     - Updated `BookController@index` to accept optional `$type` filtering, fixed relative card URLs (`route('book.show', $book->title)`), synced `#categoryFilter` with the active route type, and scoped Issue sidebar counts/links to `$selectedType`.
+
+5. **Shared Guidelines Sidebar Partial (`aside.blade.php`):**
+   - **Where:** `resources/views/web/guidelines/aside.blade.php`, `resources/views/web/guidelines/author-guidelines.blade.php`, `resources/views/web/guidelines/manuscript-template-part-a.blade.php`, & `resources/views/web/guidelines/manuscript-template-part-b.blade.php`
+   - **What:**
+     - Extracted the duplicated `<aside>` sidebar from all three guideline views into a unified `web.guidelines.aside` partial with sticky positioning.
+     - Dynamically sets active navigation links, official PDF download buttons, contextual checklists/notices (Quick Submission Checklist, Double-Blind Review Notice, Anonymization Requirement), and Journal Details.
+
+6. **Shortest Core Website Color Palette Documentation (`colour.md`):**
+   - **Where:** `public/md/colour.md`
+   - **What:**
+     - Audited all custom Tailwind tokens (`ugcOrange`, `ugcDark`, `ugcLight`) and color classes across the public website and error pages, then consolidated them into a compressed **13-color** palette covering brand, neutral surfaces/text, and semantic status colors.
+
+7. **Mobile Navbar Single-Open Accordion, Smooth Slide Animation & 500ms Navigation Delay:**
+   - **Where:** `resources/views/layouts/web/navbar.blade.php`
+   - **What:**
+     - Enforced single-open mobile submenu accordion behavior so expanding one section (e.g., **Download**) automatically closes any other open submenu (**Guidelines**) and syncs `[data-chevron]` rotation.
+     - Added smooth CSS Grid height & opacity slide transitions (`grid-rows-[0fr]` ↔ `grid-rows-[1fr]`, `duration-500` on `#mobile-menu` and `duration-300` on submenus).
+     - Added a `500ms` delayed navigation handler on mobile menu links (`setMenuOpen(false)` followed by `setTimeout(..., 500)`) so the menu visibly animates closed before redirecting, while preserving normal browser behavior for modifier keys, external/new-tab links, and downloads.
+
+8. **Public Website Responsive Spacing & UI Refinements:**
+   - **Where:** `resources/views/web/board.blade.php`, `resources/views/web/partials/board-member-table.blade.php`, `resources/views/web/home.blade.php`, `resources/views/web/aboutUs.blade.php`, `resources/views/web/details.blade.php`, `resources/views/web/starter.blade.php`, `resources/views/web/others.blade.php`, & `public/dist/assets/css/styles.css`
+   - **What:**
+     - Improved mobile responsiveness on the Editorial Board table (inline `Sr.No.` badge on small screens, compact icon-only View button on `< sm`, unified `md:` tab/filter breakpoints).
+     - Tightened grid and vertical section spacing across `home`, `aboutUs`, `details`, and `starter` (`space-y-4`, `gap-4`, `py-4 md:py-10`).
+     - Added `space-y-2`, `space-y-3`, and `space-y-4` utility rules to `public/dist/assets/css/styles.css` and tuned `details.blade.php` progress interval to `600ms`.
+
+---
+
 ### [Version 1.11.15] (Custom HTTP & Database Error Handling System)
 
 #### 🎯 Highlights:
@@ -422,7 +484,7 @@ booknest/
 │   └── seeders/                                  # Seeders:
 │       ├── DatabaseSeeder.php                    # Master seeder caller
 │       ├── TblBooksSeeder.php                    # Seeds research books and publications
-│       ├── TblEditorialBoardSeeder.php           # Seeds 20+ editorial board scholars across 5 committee types
+│       ├── TblEditorialBoardSeeder.php           # Seeds 28 editorial & advisory board scholars (idempotent)
 │       └── TblUserSeeder.php                     # Seeds default administrative user
 ├── private/
 │   ├── assets/                                   # Official PDF & DOCX source files
@@ -438,6 +500,7 @@ booknest/
 │   │       ├── js/core.bundle.js                 # Metronic core framework bundle
 │   │       └── vendors/                          # KeenIcons, KTUI, ApexCharts libraries
 │   ├── md/                                       # Project documentation:
+│   │   ├── colour.md                             # Shortest 13-color website palette & design tokens
 │   │   ├── what_i_want.md                        # Complete project blueprint & functional specification
 │   │   └── version.md                            # This changelog & developer roadmap
 │   └── uploads/
@@ -506,13 +569,16 @@ booknest/
 │           ├── home.blade.php                    # Homepage with welcome hero, stats, and latest papers
 │           ├── publication.blade.php             # Publication frequency, peer review policy & ethics
 │           ├── guidelines/                       # Author submission guidelines & templates:
+│           │   ├── aside.blade.php               # Shared guidelines navigation, PDF download & checklist sidebar
 │           │   ├── author-guidelines.blade.php
 │           │   ├── manuscript-template-part-a.blade.php
 │           │   └── manuscript-template-part-b.blade.php
 │           ├── partials/                         # Reusable public page partials:
 │           │   ├── board-member-card.blade.php   # Editorial board member card view
-│           │   └── board-member-table.blade.php  # Academic table view with filter data attributes
+│           │   ├── board-member-table.blade.php  # Academic table view with filter data attributes
+│           │   └── issue-sidebar.blade.php       # Dynamic DB-driven Volume & Monthly Issue (1-12) archive
 │           └── privacy/                          # Official journal policy pages:
+│               ├── aside.blade.php               # Shared policy navigation, PDF download & journal details sidebar
 │               ├── copyright-policy.blade.php
 │               ├── plagiarism-policy.blade.php
 │               └── publication-ethics.blade.php

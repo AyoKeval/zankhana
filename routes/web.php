@@ -29,6 +29,9 @@ Route::middleware('web')->group(function () {
     Route::get('/about-us', [DashboardController::class, 'aboutUs'])->name('aboutUs');
 
     Route::get('/book', [BookController::class, 'index'])->name('book.index');
+    Route::get('/book/{type}', [BookController::class, 'index'])
+        ->whereIn('type', ['article', 'volume'])
+        ->name('book');
     Route::get('/book/{any}', [BookController::class, 'show'])->name('book.show');
     Route::get('/book/{any}/sell', [BookController::class, 'count'])->name('book.sell');
 });

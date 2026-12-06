@@ -44,7 +44,7 @@
         </div>
 
         <!-- Main Content Grid -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
 
             <!-- Primary Column (8 cols) -->
             <div class="lg:col-span-8 space-y-8">
@@ -314,7 +314,7 @@
             </div>
 
             <!-- Sidebar Column (4 cols) -->
-            <div class="lg:col-span-4 space-y-6">
+            <div class="lg:col-span-4 space-y-4">
 
                 <!-- Languages of Publication -->
                 <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-6">

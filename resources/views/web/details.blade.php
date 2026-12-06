@@ -21,10 +21,10 @@
 
             <div class="pb-10">
                 <span
-                    class="text-xs font-bold tracking-widest text-ugcOrange uppercase mb-4 block">{{ $book->category ?? "Uncategorized" }}</span>
-                <h1 class="font-serif text-5xl md:text-6xl font-black text-black mb-4">{{ $book->title ?? "Untitled Book" }}
+                    class="text-xs font-bold tracking-widest text-ugcOrange uppercase mb-4 block">{{ $book->category ?? 'Uncategorized' }}</span>
+                <h1 class="font-serif text-5xl md:text-6xl font-black text-black mb-4">{{ $book->title ?? 'Untitled Book' }}
                 </h1>
-                <p class="italic font-serif text-xl text-gray-500 mb-8">by {{ $book->author ?? "Unknown Author"}}</p>
+                <p class="italic font-serif text-xl text-gray-500 mb-8">by {{ $book->author ?? 'Unknown Author' }}</p>
 
                 <div class="flex gap-12 mb-10">
                     <?php if (!empty($book->category)): ?>
@@ -69,7 +69,7 @@
 
             <section class="hidden" class2="grid grid-cols-1 md:grid-cols-3 gap-12 mt-12">
 
-                <div class="md:col-span-2 space-y-6">
+                <div class="md:col-span-2 space-y-4">
                     <h2 class="text-2xl font-serif font-bold">About the Publication</h2>
                     <p class="text-gray-700 leading-relaxed">
                         "Saurashtra Ni Rasdhar" is a monumental collection of folk tales from the Saurashtra region of
@@ -138,7 +138,7 @@
                 <p id="progressLabel" class="text-sm font-bold text-gray-900 mb-8">0%</p>
 
                 <button id="modalBtn" onclick="closeModal()"
-                    class="w-full py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold transition-colors">
+                    class="w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold transition-colors">
                     ✕ Close
                 </button>
             </div>
@@ -179,11 +179,12 @@
                 btn.classList.replace('bg-gray-100', 'bg-gray-900');
                 btn.classList.replace('text-gray-800', 'text-white');
 
-                btn.onclick = function () {
+                btn.onclick = function() {
                     closeModal();
                     if (btn.textContent === 'Open Reader') {
                         incrementDownload();
-                        openPdfReader(title, `${BASE_URL}/uploads/pdfs/{{$book->pdf_file}}#toolbar=0&navpanes=0`);
+                        openPdfReader(title,
+                            `${BASE_URL}/uploads/pdfs/{{ $book->pdf_file }}#toolbar=0&navpanes=0`);
                     }
                 };
             });
@@ -199,11 +200,11 @@
                 btn.classList.replace('bg-gray-100', 'bg-ugcOrange');
                 btn.classList.replace('text-gray-800', 'text-white');
 
-                btn.onclick = function () {
+                btn.onclick = function() {
                     if (btn.textContent === 'Download') {
                         incrementDownload();
                         const a = document.createElement('a');
-                        a.href = `${BASE_URL}/uploads/pdfs/{{$book->pdf_file}}`;
+                        a.href = `${BASE_URL}/uploads/pdfs/{{ $book->pdf_file }}`;
                         a.download = `${title}.pdf`;
                         document.body.appendChild(a);
                         a.click();
@@ -223,7 +224,8 @@
             btn.textContent = btnText;
 
             // Reset styles to default
-            btn.className = "w-full py-3 rounded-xl bg-gray-100 hover:bg-gray-200 text-gray-800 font-bold transition-colors";
+            btn.className =
+                "w-full py-3 rounded-xl bg-gray-100 text-gray-800 font-bold transition-colors";
 
             document.getElementById('progressFill').style.width = '0%';
             document.getElementById('progressLabel').textContent = '0%';
@@ -243,13 +245,13 @@
                 }
                 document.getElementById('progressFill').style.width = p + '%';
                 document.getElementById('progressLabel').textContent = Math.round(p) + '%';
-            }, 100);
+            }, 600);
         }
 
         function incrementDownload() {
             fetch(`${BASE_URL}/book/{{ $book->id }}/sell`, {
-                method: "GET"
-            })
+                    method: "GET"
+                })
                 .then(res => res.json())
                 .then(data => console.log("Stat updated:", data))
                 .catch(err => console.error("Update failed", err));

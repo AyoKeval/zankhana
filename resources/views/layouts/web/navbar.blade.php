@@ -2,7 +2,23 @@
     $navLinks = [
         ['label' => 'Home', 'url' => url('home'), 'pattern' => 'home'],
         ['label' => 'About Us', 'url' => url('about-us'), 'pattern' => 'about-us'],
-        ['label' => 'Download', 'url' => url('book'), 'pattern' => 'book*'],
+        [
+            'label' => 'Download',
+            'url' => '#',
+            'pattern' => 'book*',
+            'children' => [
+                [
+                    'label' => 'Article',
+                    'url' => route('book', 'article'),
+                    'pattern' => 'book/article',
+                ],
+                [
+                    'label' => 'Volume',
+                    'url' => route('book', 'volume'),
+                    'pattern' => 'book/volume',
+                ],
+            ],
+        ],
         [
             'label' => 'Guidelines',
             'url' => '#',
@@ -60,7 +76,7 @@
                                 class="absolute left-0 top-full z-50 hidden min-w-56 rounded bg-ugcOrange text-white shadow-lg group-hover:block group-focus-within:block">
                                 @foreach ($item['children'] as $child)
                                     <a href="{{ $child['url'] }}"
-                                        class="block px-3 py-2 text-xs xl:text-sm border-b border-white/30 last:border-b-0 whitespace-nowrap transition-colors {{ request()->is($child['pattern']) ? 'bg-black/20' : 'hover:bg-black/10' }}">
+                                        class="block px-3 py-2 text-xs xl:text-sm rounded border-b border-white/30 last:border-b-0 whitespace-nowrap transition-colors {{ request()->is($child['pattern']) ? 'bg-black/20' : 'hover:bg-black/10' }}">
                                         {{ $child['label'] }}
                                     </a>
                                 @endforeach
@@ -94,70 +110,84 @@
     </div>
 
     {{-- Mobile Menu --}}
-    <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-gray-200">
-        <div class="px-4 py-2 space-y-1">
-            @foreach ($navLinks as $index => $item)
-                @php
-                    $isActive = request()->is($item['pattern'] ?? '');
-                    $hasChildren = !empty($item['children']);
-                    $submenuId = 'mobile-submenu-' . $index;
+    <div id="mobile-menu"
+        class="md:hidden grid grid-rows-[0fr] opacity-0 pointer-events-none transition-all duration-500 ease-in-out bg-white">
+        <div class="overflow-hidden">
+            <div class="px-4 py-2 space-y-1 border-b border-gray-200">
+                @foreach ($navLinks as $index => $item)
+                    @php
+                        $isActive = request()->is($item['pattern'] ?? '');
+                        $hasChildren = !empty($item['children']);
+                        $submenuId = 'mobile-submenu-' . $index;
 
-                    $isChildActive =
-                        $hasChildren &&
-                        collect($item['children'])->contains(fn($child) => request()->url() === $child['url']);
-                @endphp
+                        $isChildActive =
+                            $hasChildren &&
+                            collect($item['children'])->contains(fn($child) => request()->url() === $child['url']);
+                    @endphp
 
-                <div class="">
+                    <div class="">
 
-                    {{-- Main menu item --}}
-                    <div class="flex items-center">
-                        @if ($hasChildren)
-                            <button type="button" data-submenu-button="{{ $submenuId }}"
-                                aria-expanded="{{ $isChildActive ? 'true' : 'false' }}"
-                                aria-controls="{{ $submenuId }}" aria-label="Toggle {{ $item['label'] }} submenu"
-                                class="flex-1 block px-4 py-3 text-xs font-bold rounded-lg transition uppercase text-start {{ $isActive || $isChildActive ? 'bg-ugcOrange text-white' : 'text-ugcOrange py-2 hover:bg-ugcOrange hover:text-white' }}">
-                                {{ $item['label'] }}
-                            </button>
-                        @else
-                            <a href="{{ $hasChildren ? '#' : $item['url'] }}"
-                                @if ($isActive || $isChildActive) aria-current="page" @endif
-                                @if ($hasChildren)  @endif
-                                class="flex-1 block px-4 py-3 text-xs font-bold rounded-lg transition uppercase{{ $isActive || $isChildActive ? 'bg-ugcOrange text-white' : 'text-ugcOrange py-2 hover:bg-ugcOrange hover:text-white' }}">
-                                {{ $item['label'] }}
-                            </a>
-                        @endif
-                    </div>
-
-                    {{-- Expandable submenu --}}
-                    @if ($hasChildren)
-                        <div id="{{ $submenuId }}"
-                            class="{{ $isChildActive ? '' : 'hidden' }} border border-ugcOrange px-2 py-2 rounded-lg">
-                            @foreach ($item['children'] as $child)
-                                @php
-                                    $childActive = request()->url() === $child['url'];
-                                @endphp
-
-                                <a href="{{ $child['url'] }}"
-                                    class="block px-3 py-2 text-sm border-b border-white/30 last:border-b-0 rounded-md {{ request()->is($child['pattern']) ? 'bg-ugcOrange text-white' : 'text-ugcOrange bg-white hover:bg-ugcOrange hover:text-white' }}">
-                                    {{ $child['label'] }}
+                        {{-- Main menu item --}}
+                        <div class="flex items-center">
+                            @if ($hasChildren)
+                                <button type="button" data-submenu-button="{{ $submenuId }}"
+                                    aria-expanded="{{ $isChildActive ? 'true' : 'false' }}"
+                                    aria-controls="{{ $submenuId }}"
+                                    aria-label="Toggle {{ $item['label'] }} submenu"
+                                    class="flex-1 flex items-center justify-between px-4 py-3 text-xs font-bold rounded-lg transition uppercase text-start {{ $isActive || $isChildActive ? 'bg-ugcOrange text-white' : 'text-ugcOrange hover:bg-ugcOrange hover:text-white' }}">
+                                    {{ $item['label'] }}
+                                    <svg data-chevron
+                                        class="w-3 h-3 transition-transform duration-300 {{ $isChildActive ? 'rotate-180' : '' }}"
+                                        fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                                            d="m6 9 6 6 6-6" />
+                                    </svg>
+                                </button>
+                            @else
+                                <a href="{{ $hasChildren ? '#' : $item['url'] }}"
+                                    @if ($isActive || $isChildActive) aria-current="page" @endif
+                                    @if ($hasChildren)  @endif
+                                    class="flex-1 block px-4 py-3 text-xs font-bold rounded-lg transition uppercase {{ $isActive || $isChildActive ? 'bg-ugcOrange text-white' : 'text-ugcOrange hover:bg-ugcOrange hover:text-white' }}">
+                                    {{ $item['label'] }}
                                 </a>
-                            @endforeach
+                            @endif
                         </div>
-                    @endif
 
-                </div>
-            @endforeach
+                        {{-- Expandable submenu --}}
+                        @if ($hasChildren)
+                            <div id="{{ $submenuId }}"
+                                class="grid transition-all duration-300 ease-in-out {{ $isChildActive ? 'grid-rows-[1fr] opacity-100' : 'grid-rows-[0fr] opacity-0 pointer-events-none' }}">
+                                <div class="overflow-hidden">
+                                    <div class="border border-ugcOrange p-2 rounded-lg">
+                                        @foreach ($item['children'] as $child)
+                                            @php
+                                                $childActive = request()->url() === $child['url'];
+                                            @endphp
 
-        </div>
+                                            <a href="{{ $child['url'] }}"
+                                                class="block px-4 py-3 text-sm border-b border-white/30 last:border-b-0 rounded-md transition-colors {{ request()->is($child['pattern']) ? 'bg-ugcOrange text-white' : 'text-ugcOrange bg-white hover:bg-ugcOrange hover:text-white' }}">
+                                                {{ $child['label'] }}
+                                            </a>
+                                        @endforeach
+                                    </div>
+                                </div>
+                            </div>
+                        @endif
 
-        {{-- Mobile Search --}}
-        <div class="p-4 border-t border-gray-100">
-            <form action="{{ url('search') }}" method="GET" class="relative">
-                <input type="text" name="q" value="{{ request('q') }}"
-                    placeholder="Search Articles, Authors..."
-                    class="w-full bg-gray-100 rounded-lg py-3 px-4 pr-14 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ugcOrange">
-                <button type="submit" class="absolute right-3 top-3 text-ugcOrange font-bold"> GO</button>
-            </form>
+                    </div>
+                @endforeach
+
+            </div>
+
+            {{-- Mobile Search --}}
+            <div class="p-4 border-t border-gray-100">
+                <form action="{{ url('search') }}" method="GET" class="relative">
+                    <input type="text" name="q" value="{{ request('q') }}"
+                        placeholder="Search Articles, Authors..."
+                        class="w-full bg-gray-100 rounded-lg py-3 px-4 pr-14 text-gray-900 focus:outline-none focus:ring-2 focus:ring-ugcOrange">
+                    <button type="submit" class="absolute right-3 top-3 text-ugcOrange font-bold"> GO</button>
+                </form>
+            </div>
         </div>
     </div>
 </nav>
@@ -174,18 +204,50 @@
         const closePath = 'M6 18L18 6M6 6l12 12';
 
         function setMenuOpen(isOpen) {
-            menu.classList.toggle('hidden', !isOpen);
+            menu.classList.toggle('grid-rows-[1fr]', isOpen);
+            menu.classList.toggle('opacity-100', isOpen);
+            menu.classList.toggle('pointer-events-auto', isOpen);
+            menu.classList.toggle('grid-rows-[0fr]', !isOpen);
+            menu.classList.toggle('opacity-0', !isOpen);
+            menu.classList.toggle('pointer-events-none', !isOpen);
             btn.setAttribute('aria-expanded', String(isOpen));
             icon.setAttribute('d', isOpen ? closePath : hamburgerPath);
         }
 
         btn.addEventListener('click', function() {
-            setMenuOpen(menu.classList.contains('hidden'));
+            const isCurrentlyOpen = btn.getAttribute('aria-expanded') === 'true';
+            setMenuOpen(!isCurrentlyOpen);
         });
 
+        let navTimer = null;
+
         menu.querySelectorAll('a').forEach(function(link) {
-            link.addEventListener('click', function() {
+            link.addEventListener('click', function(event) {
+                if (link.hasAttribute('data-submenu-trigger')) return;
+
+                const href = link.getAttribute('href');
+                if (
+                    !href ||
+                    href === '#' ||
+                    event.metaKey ||
+                    event.ctrlKey ||
+                    event.shiftKey ||
+                    event.altKey ||
+                    event.button !== 0 ||
+                    link.target === '_blank' ||
+                    link.hasAttribute('download')
+                ) {
+                    setMenuOpen(false);
+                    return;
+                }
+
+                event.preventDefault();
                 setMenuOpen(false);
+
+                clearTimeout(navTimer);
+                navTimer = setTimeout(function() {
+                    window.location.href = link.href;
+                }, 500);
             });
         });
 
@@ -195,21 +257,44 @@
             }
         });
 
-        document.querySelectorAll('[data-submenu-button]').forEach(function(button) {
+        const submenuButtons = document.querySelectorAll('[data-submenu-button]');
+
+        function setSubmenuState(button, submenu, isOpen) {
+            const chevron = button.querySelector('[data-chevron]');
+
+            submenu.classList.toggle('grid-rows-[1fr]', isOpen);
+            submenu.classList.toggle('opacity-100', isOpen);
+            submenu.classList.toggle('pointer-events-auto', isOpen);
+            submenu.classList.toggle('grid-rows-[0fr]', !isOpen);
+            submenu.classList.toggle('opacity-0', !isOpen);
+            submenu.classList.toggle('pointer-events-none', !isOpen);
+            button.setAttribute('aria-expanded', String(isOpen));
+
+            if (chevron) {
+                chevron.classList.toggle('rotate-180', isOpen);
+            }
+        }
+
+        submenuButtons.forEach(function(button) {
             button.addEventListener('click', function() {
                 const submenuId = button.dataset.submenuButton;
                 const submenu = document.getElementById(submenuId);
-                const chevron = button.querySelector('[data-chevron]');
 
                 if (!submenu) return;
 
-                const isOpen = !submenu.classList.contains('hidden');
+                const isOpen = button.getAttribute('aria-expanded') === 'true';
 
-                submenu.classList.toggle('hidden', isOpen);
-                button.setAttribute('aria-expanded', String(!isOpen));
+                // Keep only one mobile submenu open at a time with smooth slide animation
+                submenuButtons.forEach(function(otherButton) {
+                    const otherSubmenu = document.getElementById(otherButton.dataset
+                        .submenuButton);
+                    if (otherSubmenu) {
+                        setSubmenuState(otherButton, otherSubmenu, false);
+                    }
+                });
 
-                if (chevron) {
-                    chevron.classList.toggle('rotate-180', !isOpen);
+                if (!isOpen) {
+                    setSubmenuState(button, submenu, true);
                 }
             });
         });

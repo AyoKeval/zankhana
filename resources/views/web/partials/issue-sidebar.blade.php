@@ -6,10 +6,13 @@
         ->where('is_del', 0)
         ->where('is_active', 1)
         ->whereNotNull('published_at')
+        ->when(!empty($selectedType), fn($q) => $q->where('category', $selectedType))
         ->selectRaw('YEAR(published_at) AS year, MONTH(published_at) AS month, COUNT(*) AS total_books')
         ->groupByRaw('YEAR(published_at), MONTH(published_at)')
         ->orderByRaw('year ASC, month ASC')
         ->get();
+
+    $baseIssueRoute = !empty($selectedType) ? route('book', $selectedType) : route('book.index');
 
     // Dynamic array of distinct years present in the database: e.g. [1923, 1924, 1925, 1926, 2026]
     $years = $issueStats->pluck('year')->unique()->values()->all();
@@ -114,7 +117,7 @@
                                     ($selectedMonth == $m || $selectedIssue == $m);
                             @endphp
                             <li>
-                                <a href="{{ route('book.index') }}?year={{ $y }}&month={{ $m }}&volume={{ $volNum }}&issue={{ $m }}"
+                                <a href="{{ $baseIssueRoute }}?year={{ $y }}&month={{ $m }}&volume={{ $volNum }}&issue={{ $m }}"
                                     class="group flex items-center justify-between px-2.5 py-1 rounded transition-colors {{ $isSelected ? 'bg-ugcOrange text-white font-bold shadow-xs' : 'hover:bg-orange-50 hover:text-ugcOrange' }}">
                                     <span class="flex items-center gap-1.5">
                                         <span class="text-[11px]">•</span>
@@ -136,7 +139,7 @@
     <!-- Quick Footer Action -->
     @if ($selectedYear || $selectedMonth || $selectedVolume || $selectedIssue)
         <div class="p-2 border-t border-gray-100 bg-gray-50 text-center">
-            <a href="{{ route('book.index') }}"
+            <a href="{{ $baseIssueRoute }}"
                 class="text-xs font-semibold text-ugcOrange hover:underline inline-flex items-center gap-1">
                 <span>✕ Clear Volume/Issue Filter</span>
             </a>

@@ -8,9 +8,13 @@ use App\Models\Book;
 
 class BookController extends Controller
 {
-    public function index(Request $request)
+    public function index(Request $request, ?string $type = null)
     {
-        $query = Book::where('is_active', 1);
+        $query = Book::where('is_active', 1)->where('is_del', 0);
+
+        if ($type) {
+            $query->where('category', $type);
+        }
 
         $selectedYear = $request->query('year');
         $selectedMonth = $request->query('month');
@@ -41,14 +45,21 @@ class BookController extends Controller
             ->orderBy('title', 'asc')
             ->get();
 
+        $pageTitle = match ($type) {
+            'article' => 'Articles • Research Archive & Download',
+            'volume' => 'Volumes • Research Archive & Download',
+            default => 'Research Archive & Download',
+        };
+
         return view('web.books', [
             'books' => $books,
-            'pageTitle' => 'Research Archive & Download',
+            'pageTitle' => $pageTitle,
+            'selectedType' => $type,
             'selectedYear' => $selectedYear,
             'selectedMonth' => $selectedMonth,
             'selectedVolume' => $selectedVolume,
             'selectedIssue' => $selectedIssue,
-            'totalAllBooks' => Book::where('is_active', 1)->count(),
+            'totalAllBooks' => Book::where('is_active', 1)->where('is_del', 0)->when($type, fn($q) => $q->where('category', $type))->count(),
         ]);
     }
 

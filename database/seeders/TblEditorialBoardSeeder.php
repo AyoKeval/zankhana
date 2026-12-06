@@ -97,7 +97,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Dipak Chavda",
-                "board_type": "overseas",
+                "board_type": "editorial",
                 "designation": "Associate Professor",
                 "institution": "Department of Education, Kachchh",
                 "university": "Shyamji Krishna Varma Kachchh University, Kachchh (Gujarat)",
@@ -111,7 +111,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Ankita Suvagiya",
-                "board_type": "overseas",
+                "board_type": "editorial",
                 "designation": "Head and Assistant Professor",
                 "institution": "Noble University, Junagadh",
                 "university": "Noble University, Junagadh (Gujarat)",
@@ -125,7 +125,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Haresh Bambhaniya",
-                "board_type": "overseas",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "M.M. Shah College of Education, Vadhwan",
                 "university": "Saurashtra University, Rajkot (Gujarat)",
@@ -139,7 +139,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Jignesh Gohil",
-                "board_type": "overseas",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "M.M. Shah College of Education, Vadhwan",
                 "university": "Saurashtra University, Rajkot (Gujarat)",
@@ -153,7 +153,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Sangita Bakotra",
-                "board_type": "advisory",
+                "board_type": "editorial",
                 "designation": "Assistant Professor & HOD",
                 "institution": "Department of History, Shri and Smt. P K Kotawala arts college, Patan",
                 "university": "H.N.G. University, Patan (Gujarat)",
@@ -167,7 +167,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Dushyant Algotar",
-                "board_type": "advisory",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "Shree C.H. Shah Maitri Vidyapeeth Mahila College, Surendranagar",
                 "university": "Saurashtra University, Rajkot (Gujarat)",
@@ -181,7 +181,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Dipal Dave",
-                "board_type": "advisory",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "N.H. Patel College of Education",
                 "university": "Sardar Patel University, Anand (Gujarat)",
@@ -195,7 +195,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Rajnikant Dodiya",
-                "board_type": "review",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "H M Patel Institute of English Training and Research, Vallabh Vidyanagar",
                 "university": "Sardar Patel University, Anand (Gujarat)",
@@ -212,7 +212,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Nikunj Vyas",
-                "board_type": "review",
+                "board_type": "editorial",
                 "designation": "Assistant Professor (GES-II)",
                 "institution": "Government B.Ed. College, Vansda",
                 "university": "Veer Narmad South Gujarat University, Surat",
@@ -226,7 +226,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Deepak Macwan",
-                "board_type": "review",
+                "board_type": "editorial",
                 "designation": "Special Educator",
                 "institution": "Toronto School Board",
                 "university": null,
@@ -240,7 +240,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Shivali Bhatt",
-                "board_type": "review",
+                "board_type": "editorial",
                 "designation": "Teacher",
                 "institution": "Przedszkole, Nr 1 “Łamigłówka”, Poland",
                 "university": "Polski Instytut Montessori, Warszawa",
@@ -254,7 +254,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Mayurdhvajsinh Zala",
-                "board_type": "review",
+                "board_type": "editorial",
                 "designation": "Sports Teacher",
                 "institution": "Shree N.D.H. High School, Dwarka",
                 "university": null,
@@ -268,7 +268,7 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Vijaykumar Algotar",
-                "board_type": "review",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "G.B.Parmar College Of Computer Science And Management, Surendranagar",
                 "university": "Saurashtra University, Rajkot",
@@ -282,13 +282,125 @@ class TblEditorialBoardSeeder extends Seeder
             },
             {
                 "name": "Dr. Omprakash Singh",
-                "board_type": "other",
+                "board_type": "editorial",
                 "designation": "Assistant Professor",
                 "institution": "S. P. Jain College, Sasaram",
                 "university": "Veer Kunwar Singh University, Bihar",
                 "expertise": "Botani (Cytogenetics)",
                 "email": "omprakash080283@gmail.com",
                 "address": "Q.N. J/28, Dalmianagar, Rohtas (Bihar)-821305",
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Prof. Shailesh D. Kananee",
+                "board_type": "advisory",
+                "designation": "Assistant Professor",
+                "institution": "Government Arts and Commerce College, Palitana, (Gujarat)",
+                "university": "Maharaja Krushnkumarsinhji Bhavnagar University, Bhavnagar (Gujarat)",
+                "expertise": null,
+                "email": "shailesh510328@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Prof. Balaji Ganpatrao Bhandare",
+                "board_type": "advisory",
+                "designation": "Assistant Professor",
+                "institution": "HOD, Karmyogi Tulshiram Pawar College Hadolti, (Maharashtra)",
+                "university": "Swami Ramanand Teerth Marathwada University, Nanded",
+                "expertise": null,
+                "email": "basu.bhandari1@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Dr. Suryabhan Ramesh Buwa",
+                "board_type": "advisory",
+                "designation": "Assistant Professor",
+                "institution": "HOD, Karmyogi Tulshiram Pawar College Hadolti, (Maharashtra)",
+                "university": "Swami Ramanand Teerth Marathwada University, Nanded",
+                "expertise": null,
+                "email": "suryavanshi.buwa1@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Prof. Bansari N. Dave",
+                "board_type": "advisory",
+                "designation": "Associate Professor",
+                "institution": "Noble Civil Engineering College, Junagadh (Gujarat)",
+                "university": "Noble University, Junagadh (Gujarat)",
+                "expertise": null,
+                "email": "suryavanshi.buwa1@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Dr. Hiteshkumar D kagathara",
+                "board_type": "advisory",
+                "designation": "Assistant Professor",
+                "institution": "S. D. Shethia College Of Education. Mundra (Gujarat)",
+                "university": "Krantiguru Shyamji Krishna Verma Kachchh University, Kachchh (Gujarat)",
+                "expertise": null,
+                "email": "drhiteshkagathara@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Dr. Manjulaben Patel",
+                "board_type": "advisory",
+                "designation": "Ex. Associate Professor",
+                "institution": "M.B. Patel College of Education, V.V.Nagar (Gujarat)",
+                "university": "Sardar Patel University, Anand (Gujarat)",
+                "expertise": null,
+                "email": "manjulapatel@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Dr. Ratilal Kalriya",
+                "board_type": "advisory",
+                "designation": "Assistant Professor",
+                "institution": "Bahaudin Government Arts College, Junagadh (Gujarat)",
+                "university": "Bhakt Kavi Narsinh Mehta University, Junagadh (Gujarat)",
+                "expertise": null,
+                "email": "r.k.patel2935@gmail.com",
+                "address": null,
+                "google_scholar": null,
+                "researchgate": null,
+                "scopus_id": null,
+                "other": null
+            },
+            {
+                "name": "Dr. Dharmendra A. Bumtaria",
+                "board_type": "advisory",
+                "designation": "Assistant Professor",
+                "institution": "Government B.Ed. College, Meghraj (Gujarat)",
+                "university": "Hemchandracharya North Gujarat University, Patan (Gujarat)",
+                "expertise": null,
+                "email": "dab.meghraj@gmail.com",
+                "address": null,
                 "google_scholar": null,
                 "researchgate": null,
                 "scopus_id": null,
@@ -319,7 +431,16 @@ class TblEditorialBoardSeeder extends Seeder
 
         }, $experts);
 
-        DB::table('tbl_editorial_board')->insert($rows);
+        foreach ($rows as $row) {
+            $exists = DB::table('tbl_editorial_board')
+                ->where('name', $row['name'])
+                ->where('board_type', $row['board_type'])
+                ->exists();
+
+            if (!$exists) {
+                DB::table('tbl_editorial_board')->insert($row);
+            }
+        }
 
     }
 }

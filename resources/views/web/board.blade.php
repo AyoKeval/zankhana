@@ -14,7 +14,7 @@
 @endsection
 
 @section('content')
-    <main class="max-w-7xl mx-auto w-full px-4 py-10 font-sans">
+    <main class="max-w-7xl mx-auto w-full px-4 py-4 md:py-10 font-sans">
         <div class="mb-4 md:mb-8 border-b border-gray-200 pb-4">
             <p class="text-sm font-semibold uppercase tracking-wider text-ugcOrange">Leadership</p>
             <h2 class="text-3xl font-bold text-gray-900">Editorial Board</h2>
@@ -23,33 +23,33 @@
         <div class="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
             <div class="flex overflow-x-auto border-b border-gray-200 hide-scrollbar bg-gray-50/50">
                 <button
-                    class="tab-btn px-4 py-3 sm:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 whitespace-nowrap text-ugcOrange border-ugcOrange"
+                    class="tab-btn px-4 py-3 md:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 whitespace-nowrap text-ugcOrange border-ugcOrange"
                     onclick="showTab('editorial', this)">Editorial Board</button>
                 @if ($groupedMembers->has('overseas') && $groupedMembers->get('overseas')->isNotEmpty())
                     <button
-                        class="tab-btn px-4 py-3 sm:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
+                        class="tab-btn px-4 py-3 md:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
                         onclick="showTab('overseas', this)">Overseas Board</button>
                 @endif
                 @if ($groupedMembers->has('advisory') && $groupedMembers->get('advisory')->isNotEmpty())
                     <button
-                        class="tab-btn px-4 py-3 sm:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
+                        class="tab-btn px-4 py-3 md:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
                         onclick="showTab('advisory', this)">Advisory Board</button>
                 @endif
                 @if ($groupedMembers->has('review') && $groupedMembers->get('review')->isNotEmpty())
                     <button
-                        class="tab-btn px-4 py-3 sm:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
+                        class="tab-btn px-4 py-3 md:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
                         onclick="showTab('review', this)">Review Committee</button>
                 @endif
                 @if ($groupedMembers->has('other') && $groupedMembers->get('other')->isNotEmpty())
                     <button
-                        class="tab-btn px-4 py-3 sm:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
+                        class="tab-btn px-4 py-3 md:py-4 text-sm font-bold uppercase tracking-widest transition-all border-b-2 border-transparent text-gray-400 whitespace-nowrap"
                         onclick="showTab('other', this)">Other Experts</button>
                 @endif
             </div>
 
             <div class="p-4 md:p-8">
                 <!-- Search & Filter Bar -->
-                <div class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3">
+                <div class="flex flex-col md:flex-row items-stretch md:items-center justify-between gap-3">
                     <div class="relative w-full max-w-md">
                         <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-gray-400">
                             <svg class="size-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -70,7 +70,7 @@
                         </button>
                     </div>
 
-                    <div class="text-xs text-gray-500 font-medium self-end sm:self-auto flex items-center gap-1.5">
+                    <div class="text-xs text-gray-500 font-medium self-end md:self-auto flex items-center gap-1.5">
                         <span id="filterCountDisplay">Showing all members</span>
                     </div>
                 </div>
@@ -88,16 +88,16 @@
                     @endphp
 
                     @if ($chiefEditors->isNotEmpty())
-                        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                        <div class="grid grid-cols-1 md:grid-cols-2 mt-4 gap-2 md:gap-4">
                             @foreach ($chiefEditors as $index => $editor)
                                 <div onclick="openMemberModal({{ $editor->id }})"
                                     data-name="{{ strtolower($editor->name) }}"
                                     data-designation="{{ strtolower($editor->designation ?? '') }}"
                                     data-institution="{{ strtolower($editor->institution ?? '') }}"
                                     data-search="{{ strtolower($editor->name . ' ' . ($editor->designation ?? '') . ' ' . ($editor->institution ?? '')) }}"
-                                    class="leadership-card mt-4 flex flex-col sm:flex-row gap-4 p-4 rounded-xl border {{ $index === 0 ? 'border-ugcOrange/20 bg-orange-50/30' : 'border-gray-200 bg-gray-50/50' }} hover:border-ugcOrange/40 cursor-pointer transition-all">
+                                    class="leadership-card flex flex-col md:flex-row gap-2 md:gap-4 p-4 rounded-xl border {{ $index === 0 ? 'border-ugcOrange/20 bg-orange-50/30' : 'border-gray-200 bg-gray-50/50' }} hover:border-ugcOrange/40 cursor-pointer transition-all">
                                     <div
-                                        class="w-12 h-12 shrink-0 rounded-full {{ $index === 0 ? 'bg-ugcOrange shadow-md shadow-orange-200' : 'bg-gray-800' }} hidden sm:flex items-center justify-center text-white font-black text-lg">
+                                        class="w-12 h-12 shrink-0 rounded-full {{ $index === 0 ? 'bg-ugcOrange shadow-md shadow-orange-200' : 'bg-gray-800' }} hidden md:flex items-center justify-center text-white font-black text-lg">
                                         {{ substr(trim(str_replace(['Dr.', 'Prof.', 'Rt.'], '', $editor->name)), 0, 1) }}
                                     </div>
                                     <div>
@@ -176,7 +176,7 @@
 
     <!-- Modal for Member Full Details -->
     <div id="memberModal"
-        class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-black/60 backdrop-blur-sm" role="dialog"
+        class="fixed inset-0 z-50 hidden items-center justify-center p-4 md:p-6 bg-black/60 backdrop-blur-sm" role="dialog"
         aria-modal="true" aria-labelledby="modalName">
         <!-- Modal Card Container -->
         <div id="modalContainer"
@@ -184,15 +184,14 @@
 
             <!-- Modal Header -->
             <div
-                class="p-5 sm:p-6 border-b border-gray-100 bg-gradient-to-r from-orange-50/60 via-white to-orange-50/20 flex items-start justify-between gap-4">
-                <div class="flex items-center gap-4 min-w-0">
+                class="p-4 md:p-6 border-b border-gray-100 bg-gradient-to-r from-orange-50/60 via-white to-orange-50/20 flex items-start justify-between gap-2 md:gap-4">
+                <div class="flex items-start gap-2 md:gap-4 min-w-0">
                     <div id="modalAvatar"
-                        class="size-14 rounded-2xl bg-gradient-to-br from-orange-500 to-ugcOrange text-white font-extrabold text-2xl flex items-center justify-center shrink-0 shadow-md shadow-orange-500/20">
+                        class="hidden md:flex items-center justify-center size-12 rounded-xl bg-gradient-to-br from-orange-500 to-ugcOrange text-white font-extrabold text-2xl  shrink-0 shadow-md shadow-orange-500/20">
                         Z
                     </div>
                     <div class="min-w-0">
-                        <div class="flex items-center gap-2 flex-wrap mb-1">
-                            <span class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Designation:</span>
+                        <div class="flex items-center gap-1 md:gap-2 flex-wrap mb-1">
                             <span id="modalDesignationBadge"
                                 class="px-2.5 py-0.5 rounded-full text-[11px] font-bold uppercase tracking-wider bg-ugcOrange/10 text-ugcOrange border border-ugcOrange/20">
                                 Designation
@@ -202,8 +201,7 @@
                                 Board
                             </span>
                         </div>
-                        <p class="text-[10px] font-bold uppercase tracking-wider text-gray-400">Name of Expert:</p>
-                        <h2 id="modalName" class="text-xl sm:text-2xl font-bold text-gray-900 leading-tight truncate">
+                        <h2 id="modalName" class="text-xl md:text-2xl font-bold text-gray-900 leading-tight truncate">
                             Member Name
                         </h2>
                     </div>
@@ -220,7 +218,7 @@
             </div>
 
             <!-- Modal Body (Scrollable) -->
-            <div class="p-5 sm:p-6 overflow-y-auto space-y-4">
+            <div class="p-4 md:p-6 overflow-y-auto space-y-4">
 
                 <!-- Institutional Affiliation -->
                 <div class="bg-gray-50/90 rounded-xl p-4 border border-gray-100 space-y-3">
@@ -251,14 +249,15 @@
 
                 <!-- Expertise / Subject Specialization -->
                 <div id="modalExpertiseRow" class="bg-gray-50/90 rounded-xl p-4 border border-gray-100">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Subject / Area of Expertise:</h4>
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-2">Subject / Area of Expertise:
+                    </h4>
                     <div id="modalExpertise" class="text-sm font-semibold text-gray-900 leading-relaxed">
                         <!-- Injected via JS -->
                     </div>
                 </div>
 
                 <!-- Contact & Address -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
                     <div id="modalEmailRow"
                         class="bg-gray-50/90 rounded-xl p-4 border border-gray-100 flex flex-col justify-between">
                         <div>
@@ -282,11 +281,14 @@
                 <!-- Academic Profiles & Research Links -->
                 <div id="modalProfilesRow"
                     class="bg-gradient-to-br from-orange-50/30 to-gray-50 rounded-xl p-4 border border-gray-100">
-                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Academic & Research Links</h4>
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3" id="modalProfilesContainer">
+                    <h4 class="text-xs font-bold uppercase tracking-wider text-gray-400 mb-3">Academic & Research Links
+                    </h4>
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-3" id="modalProfilesContainer">
                         <!-- 1. Google Scholar Profile -->
-                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
-                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <div
+                            class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span
+                                class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
                                 <span>🎓</span> Google Scholar Profile:
                             </span>
                             <div id="modalGoogleScholar" class="text-xs">
@@ -295,8 +297,10 @@
                         </div>
 
                         <!-- 2. ResearchGate Profile -->
-                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
-                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <div
+                            class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span
+                                class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
                                 <span>🟢</span> ResearchGate Profile:
                             </span>
                             <div id="modalResearchGate" class="text-xs">
@@ -305,8 +309,10 @@
                         </div>
 
                         <!-- 3. Scopus ID -->
-                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
-                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <div
+                            class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span
+                                class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
                                 <span>📚</span> Scopus ID:
                             </span>
                             <div id="modalScopus" class="text-xs">
@@ -315,8 +321,10 @@
                         </div>
 
                         <!-- 4. Other -->
-                        <div class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
-                            <span class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
+                        <div
+                            class="bg-white/95 p-3 rounded-xl border border-gray-100 shadow-2xs flex flex-col justify-between gap-1.5">
+                            <span
+                                class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center gap-1.5">
                                 <span>🔗</span> Other:
                             </span>
                             <div id="modalOther" class="text-xs">
@@ -329,7 +337,7 @@
             </div>
 
             <!-- Modal Footer -->
-            <div class="p-4 sm:px-6 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
+            <div class="p-4 md:px-6 border-t border-gray-100 bg-gray-50 flex items-center justify-between">
                 <span class="text-xs text-gray-500 font-medium">Zankhana International E-Journal</span>
                 <button type="button" onclick="closeMemberModal()"
                     class="px-5 py-2 rounded-xl bg-gray-900 hover:bg-gray-800 text-white text-xs font-bold transition shadow-sm">
@@ -443,7 +451,8 @@
         document.addEventListener('DOMContentLoaded', applyBoardFilter);
 
         function isBlank(val) {
-            return !val || typeof val !== 'string' || val.trim() === '' || val.trim().toLowerCase() === 'null' || val.trim() === '-';
+            return !val || typeof val !== 'string' || val.trim() === '' || val.trim().toLowerCase() === 'null' || val
+                .trim() === '-';
         }
 
         function formatVal(val) {
@@ -465,7 +474,8 @@
 
             // Name & Designation in Header
             document.getElementById('modalName').textContent = isBlank(member.name) ? 'N/A' : member.name.trim();
-            document.getElementById('modalDesignationBadge').textContent = isBlank(member.designation) ? 'N/A' : member.designation.trim();
+            document.getElementById('modalDesignationBadge').textContent = isBlank(member.designation) ? 'N/A' : member
+                .designation.trim();
 
             // Board Type Label
             const typeLabels = {
@@ -507,7 +517,7 @@
                     </a>
                 `;
             } else {
-                emailContainer.innerHTML = '<span class="text-gray-400 font-normal text-xs sm:text-sm">N/A</span>';
+                emailContainer.innerHTML = '<span class="text-gray-400 font-normal text-xs md:text-sm">N/A</span>';
             }
 
             // Residential Address

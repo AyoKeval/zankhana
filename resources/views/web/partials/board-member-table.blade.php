@@ -6,7 +6,7 @@
                     class="border-b border-gray-200 bg-gray-50/80 text-xs font-bold uppercase tracking-wider text-gray-600">
                     <th scope="col" class="py-2 px-4 hidden sm:block text-center">Sr.No.</th>
                     <th scope="col" class="py-2 px-4">Name of member</th>
-                    <th scope="col" class="py-2 px-4 text-end sm:text-center">View</th>
+                    <th scope="col" class="py-2 px-4 text-center">View</th>
                 </tr>
             </thead>
             <tbody class="divide-y divide-gray-100 text-sm">
@@ -22,6 +22,7 @@
                         </td>
                         <td class="py-2 px-4">
                             <div class="font-bold text-gray-900 text-sm sm:text-base">
+                                <span class="mr-1 md:hidden">{{ sprintf('%02d', ($startNumber ?? 1) + $index) }}</span>
                                 {{ $member->name }}
                             </div>
                             <div class="text-xs text-gray-500 mt-0.5 flex items-center gap-1.5 flex-wrap">
@@ -42,7 +43,7 @@
                                     <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
                                         d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
                                 </svg>
-                                <span>View</span>
+                                <span class="hidden sm:block">View</span>
                             </button>
                         </td>
                     </tr>
