@@ -28,7 +28,8 @@ class DatabaseSeeder extends Seeder
         $this->call([
             TblUserSeeder::class,
             TblBooksSeeder::class,
-            TblEditorialBordSeeder::class,
+            TblEditorialBoardSeeder::class,
+            TblAdvisoryBoardSeeder::class,
         ]);
     }
 }

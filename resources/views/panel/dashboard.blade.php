@@ -8,6 +8,9 @@
             <x-ui.button variant="outline" size="sm" icon="compass" href="{{ route('home') }}" target="_blank">
                 View Site
             </x-ui.button>
+            <x-ui.button variant="outline" size="sm" icon="people" href="{{ route('panel.board.create') }}">
+                Add Board Member
+            </x-ui.button>
             <x-ui.button variant="primary" size="sm" icon="plus" href="{{ route('panel.books.create') }}">
                 Add Book / Article
             </x-ui.button>
@@ -82,6 +85,48 @@
                         <div class="flex flex-col">
                             <span class="text-sm font-semibold text-foreground">Manage Books</span>
                             <span class="text-xs text-muted-foreground">Review, toggle status, or edit</span>
+                        </div>
+                        <i
+                            class="ki-filled ki-right text-xs ms-auto text-muted-foreground group-hover:text-primary transition"></i>
+                    </a>
+
+                    <a href="{{ route('panel.board.create') }}"
+                        class="flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 hover:border-primary/40 transition group">
+                        <div
+                            class="size-9 rounded-lg bg-amber-500/10 text-amber-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <i class="ki-filled ki-people text-lg"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-foreground">Add Board Member</span>
+                            <span class="text-xs text-muted-foreground">Register scholar or advisor</span>
+                        </div>
+                        <i
+                            class="ki-filled ki-right text-xs ms-auto text-muted-foreground group-hover:text-primary transition"></i>
+                    </a>
+
+                    <a href="{{ route('panel.board') }}"
+                        class="flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 hover:border-primary/40 transition group">
+                        <div
+                            class="size-9 rounded-lg bg-indigo-500/10 text-indigo-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <i class="ki-filled ki-user-tick text-lg"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-foreground">Manage Editorial Board</span>
+                            <span class="text-xs text-muted-foreground">View, edit, or toggle members</span>
+                        </div>
+                        <i
+                            class="ki-filled ki-right text-xs ms-auto text-muted-foreground group-hover:text-primary transition"></i>
+                    </a>
+
+                    <a href="{{ route('panel.plagiarism') }}"
+                        class="flex items-center gap-3 p-3 rounded-lg border border-border hover:bg-muted/50 hover:border-primary/40 transition group">
+                        <div
+                            class="size-9 rounded-lg bg-rose-500/10 text-rose-600 flex items-center justify-center group-hover:scale-105 transition">
+                            <i class="ki-filled ki-shield-search text-lg"></i>
+                        </div>
+                        <div class="flex flex-col">
+                            <span class="text-sm font-semibold text-foreground">Plagiarism Tools</span>
+                            <span class="text-xs text-muted-foreground">Screen manuscripts &amp; log scores</span>
                         </div>
                         <i
                             class="ki-filled ki-right text-xs ms-auto text-muted-foreground group-hover:text-primary transition"></i>

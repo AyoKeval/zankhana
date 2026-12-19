@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html class="h-full" data-kt-theme="true" data-kt-theme-mode="light" dir="ltr" lang="en">
+<html class="h-full" data-kt-theme="true" data-kt-theme-mode="dark" dir="ltr" lang="en">
 
 <head>
     <title>{{ $pageTitle ?? 'Panel' }} | Zankhana International E-Journal</title>
@@ -22,12 +22,11 @@
         <!-- Content Area Wrapper -->
         <div class="flex flex-col lg:flex-row grow pt-(--header-height) lg:pt-0 h-full overflow-hidden">
             <div
-                class="flex flex-col grow items-stretch rounded-xl bg-background border border-input lg:ms-(--sidebar-width) mt-0 lg:mt-[15px] m-[15px] overflow-hidden shadow-xs">
+                class="flex flex-col grow items-stretch rounded-xl bg-background border border-input lg:ms-(--sidebar-width) mt-4 m-4 overflow-hidden shadow-xs">
 
                 <!-- Scrollable Content -->
-                <div class="flex flex-col grow kt-scrollable-y-auto [--kt-scrollbar-width:auto] p-4 lg:p-6"
-                    id="scrollable_content">
-                    <main class="grow pb-8" role="content">
+                <div class="flex flex-col grow kt-scrollable-y-auto [--kt-scrollbar-width:auto]" id="scrollable_content">
+                    <main class="kt-container-fixed w-full grow p-4" role="content">
                         @yield('content')
                     </main>
 
@@ -47,6 +46,56 @@
 
     <script>
         const BASE_URL = "{{ url('/') }}";
+
+        function resolvePanelTheme(mode) {
+            if (mode === 'system') {
+                return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+            }
+            return mode === 'dark' ? 'dark' : 'light';
+        }
+
+        function syncPanelThemeUI(mode) {
+            const resolved = resolvePanelTheme(mode);
+            const label = document.getElementById('panelThemeLabel');
+            const toggle = document.getElementById('panelDarkModeToggle');
+
+            if (label) {
+                label.textContent = mode.charAt(0).toUpperCase() + mode.slice(1);
+            }
+
+            if (toggle) {
+                toggle.checked = (resolved === 'dark');
+            }
+
+            document.querySelectorAll('[data-panel-theme-check]').forEach(function(icon) {
+                icon.classList.toggle('hidden', icon.getAttribute('data-panel-theme-check') !== mode);
+            });
+        }
+
+        function setPanelTheme(mode) {
+            localStorage.setItem('kt-theme', mode);
+
+            const resolved = resolvePanelTheme(mode);
+            document.documentElement.classList.remove('light', 'dark');
+            document.documentElement.classList.add(resolved);
+            document.documentElement.setAttribute('data-kt-theme-mode', mode);
+
+            syncPanelThemeUI(mode);
+        }
+
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedMode = localStorage.getItem('kt-theme') ||
+                document.documentElement.getAttribute('data-kt-theme-mode') ||
+                'light';
+
+            syncPanelThemeUI(savedMode);
+
+            window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', function() {
+                if (localStorage.getItem('kt-theme') === 'system') {
+                    setPanelTheme('system');
+                }
+            });
+        });
     </script>
 
     @yield('scripts')

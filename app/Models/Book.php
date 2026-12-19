@@ -16,6 +16,10 @@ class Book extends Model
         'is_active',
         'sell_count',
         'published_at',
+        'similarity_score',
+        'plagiarism_status',
+        'plagiarism_notes',
+        'plagiarism_checked_at',
         'ip_address'
     ];
 
@@ -28,6 +32,8 @@ class Book extends Model
     {
         return [
             'published_at' => 'date',
+            'similarity_score' => 'float',
+            'plagiarism_checked_at' => 'datetime',
         ];
     }
 

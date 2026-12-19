@@ -185,6 +185,35 @@
 
                 </div>
 
+                <!-- Recommended Pre-Submission Plagiarism Check Tools -->
+                <div class="bg-white rounded-xl border border-gray-200 shadow-sm p-4 sm:p-8 space-y-4">
+                    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                        <div>
+                            <h3 class="text-base sm:text-lg font-bold text-gray-900">Recommended Plagiarism Checker Tools</h3>
+                            <p class="text-xs sm:text-sm text-gray-500">
+                                Authors may use these online similarity-checking tools to verify manuscript originality prior to submission.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        @foreach (\App\Services\PlagiarismService::tools() as $tool)
+                            <a href="{{ $tool['url'] }}" target="_blank" rel="noopener noreferrer"
+                                class="group flex items-start justify-between gap-3 p-3.5 rounded-lg border border-gray-200 hover:border-ugcOrange hover:bg-orange-50/40 transition">
+                                <div class="min-w-0">
+                                    <div class="font-bold text-sm text-gray-900 group-hover:text-ugcOrange transition">
+                                        {{ $tool['name'] }}
+                                    </div>
+                                    <p class="text-xs text-gray-500 mt-0.5 leading-relaxed">
+                                        {{ $tool['description'] }}
+                                    </p>
+                                </div>
+                                <span class="text-xs font-semibold text-ugcOrange shrink-0">Visit →</span>
+                            </a>
+                        @endforeach
+                    </div>
+                </div>
+
                 <!-- Policy Review Notice -->
                 <div
                     class="p-4 bg-gray-50 border border-gray-200 rounded-xl text-xs sm:text-sm text-gray-600 leading-relaxed italic">

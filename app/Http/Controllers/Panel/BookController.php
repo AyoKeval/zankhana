@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Models\Book;
 use App\Services\CommonService;
 use App\Services\FileUploadService;
+use App\Services\PlagiarismService;
 use Illuminate\Http\Request;
 
 class BookController extends Controller
@@ -26,6 +27,7 @@ class BookController extends Controller
             'books' => $books,
             'publishedCount' => Book::where('is_active', true)->count(),
             'draftCount' => Book::where('is_active', false)->count(),
+            'plagiarismStatuses' => PlagiarismService::statuses(),
         ]);
     }
     public function status($id, $status)
@@ -131,12 +133,53 @@ class BookController extends Controller
             'pdf_file',
             'sell_count',
             'published_at',
+            'similarity_score',
+            'plagiarism_status',
+            'plagiarism_notes',
+            'plagiarism_checked_at',
             'created_at',
             'updated_at',
             'ip_address'
         )->findOrFail($id);
 
-        return view('panel.books.show', compact('book'));
+        return view('panel.books.show', [
+            'book' => $book,
+            'plagiarismTools' => PlagiarismService::tools(),
+            'plagiarismStatuses' => PlagiarismService::statuses(),
+        ]);
+    }
+
+    /**
+     * Save manual plagiarism screening score and verification status.
+     */
+    public function savePlagiarism(Request $request, $id)
+    {
+        $book = Book::findOrFail($id);
+
+        $validated = $request->validate([
+            'similarity_score' => 'nullable|numeric|min:0|max:100',
+            'plagiarism_status' => 'required|in:pending,cleared,flagged',
+            'plagiarism_notes' => 'nullable|string|max:2000',
+        ]);
+
+        $book->similarity_score = $validated['similarity_score'] !== null && $validated['similarity_score'] !== ''
+            ? round((float) $validated['similarity_score'], 2)
+            : null;
+        $book->plagiarism_status = $validated['plagiarism_status'];
+        $book->plagiarism_notes = isset($validated['plagiarism_notes']) && trim($validated['plagiarism_notes']) !== ''
+            ? trim($validated['plagiarism_notes'])
+            : null;
+        $book->plagiarism_checked_at = now();
+        $book->save();
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Plagiarism screening result saved.',
+            'similarity_score' => $book->similarity_score,
+            'plagiarism_status' => $book->plagiarism_status,
+            'plagiarism_notes' => $book->plagiarism_notes,
+            'checked_at' => $book->plagiarism_checked_at?->format('d M, Y - h:i A'),
+        ]);
     }
 
     /**

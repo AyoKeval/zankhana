@@ -34,6 +34,54 @@ Versions follow the format: **`1.MM.DD`** where:
 
 ---
 
+### [Version 1.12.19] (Editorial Board Admin CRUD, Sidebar Profile & Theme Switcher, Plagiarism Screening & Login Toggle Fix)
+
+#### 🎯 Highlights:
+1. **Editorial Board Management in Admin Panel (`panel/board`):**
+   - **Where:** `app/Http/Controllers/Panel/EditorialBoardController.php`, `routes/panel.php`, `resources/views/panel/board/` (`_form.blade.php`, `create.blade.php`, `edit.blade.php`, `index.blade.php`, `show.blade.php`), `resources/views/layouts/panel/sidebar.blade.php`, `app/Http/Controllers/Panel/DashboardController.php`, & `resources/views/panel/dashboard.blade.php`
+   - **What:**
+     - Built complete admin CRUD for Editorial Board scholars across all 5 committee types (`editorial`, `overseas`, `advisory`, `review`, `other`) with committee filter pills, live search, AJAX create/update validation, status toggle switch (`is_active`), detail view, and soft delete (`is_del = 1`).
+     - Added the **Editorial Board** accordion menu in the panel sidebar and **Board Members** KPI card + Quick Actions on the admin dashboard.
+
+2. **Sidebar User Profile Dropdown & Light / Dark / System Theme Switcher:**
+   - **Where:** `resources/views/layouts/panel/sidebar.blade.php`, `resources/views/layouts/panel.blade.php`, `resources/views/components/ui/card.blade.php`, & `resources/views/layouts/panel/footer.blade.php`
+   - **What:**
+     - Replaced the static sidebar footer card with a Metronic Demo 6 `data-kt-dropdown="true"` profile menu displaying the authenticated user's initials, name, email, role badge, quick panel/site links, **Theme** submenu (**Light**, **Dark**, **System**), synchronized **Dark Mode** toggle switch, and **Log out** button.
+     - Added `setPanelTheme()`, `resolvePanelTheme()`, and `syncPanelThemeUI()` in `panel.blade.php` persisting preference in `localStorage.getItem('kt-theme')` and tracking OS `prefers-color-scheme: dark` changes in `system` mode.
+
+3. **Plagiarism Checker Tools, Step-by-Step Verification & Screening Database Columns:**
+   - **Where:** `database/migrations/2026_12_19_114500_add_plagiarism_fields_to_tbl_books_table.php`, `app/Models/Book.php`, `app/Services/PlagiarismService.php`, `app/Http/Controllers/Panel/BookController.php`, `app/Http/Controllers/Panel/PlagiarismController.php`, `routes/panel.php`, `resources/views/panel/books/show.blade.php`, `resources/views/panel/books/index.blade.php`, `resources/views/panel/plagiarism/index.blade.php`, & `resources/views/web/privacy/plagiarism-policy.blade.php`
+   - **What:**
+     - Added `similarity_score`, `plagiarism_status` (`pending`, `cleared`, `flagged`), `plagiarism_notes`, and `plagiarism_checked_at` columns to `tbl_books` and wired `Book` model `$fillable` / `casts()`.
+     - Created `PlagiarismService` centralizing tool links (**Quetext**, **DupliChecker**, **SmallSEOTools**, **PlagiarismDetector**) and user-friendly status badges (`Pending`, `Verified`, `Flagged`).
+     - Added a clear **3-step Plagiarism Check & Verification** workflow on `panel/books/{id}` (`show.blade.php`): Step 1 in-browser PDF text extraction (via PDF.js) with word count & copy button, Step 2 external tool launchers, and Step 3 AJAX verification form (`POST panel/books/{id}/plagiarism`).
+     - Added a dedicated `/panel/plagiarism-tools` workbench (`PlagiarismController@index`) with status filter pills, tool cards, text/word-count scratchpad, and manuscript screening queue, plus a **Screening** badge column in `panel/books/index.blade.php` and a **Recommended Plagiarism Checker Tools** card on `web/privacy/plagiarism-policy.blade.php`.
+
+4. **Admin Sign-In Password Visibility Toggle Fix:**
+   - **Where:** `resources/views/panel/auth/signin.blade.php`
+   - **What:**
+     - Fixed the password hide/show button conflict where both `ktui.min.js` (`KTTogglePassword`) and an inline fallback handler toggled `input.type` simultaneously while purged `kt-toggle-password-active:*` CSS classes prevented icon updates. Replaced with clean `#togglePasswordBtn`, `#eyeIcon`, and `#eyeSlashIcon` toggling.
+
+---
+
+### [Version 1.12.06] (Separated Board Seeders, New Editorial Scholar & Plagiarism Checker Guide)
+
+#### 🎯 Highlights:
+1. **Separated Advisory Board Seeder & Added Editorial Member (`Dr Nehal K Shingala`):**
+   - **Where:** `database/seeders/TblEditorialBoardSeeder.php`, `database/seeders/TblAdvisoryBoardSeeder.php`, `database/seeders/DatabaseSeeder.php`, & `tbl_editorial_board` table
+   - **What:**
+     - Added **Dr Nehal K Shingala** (`board_type = 'editorial'`, Assistant Professor, Institute of Language Teaching, Rajkot, Saurashtra University) into `TblEditorialBoardSeeder.php`.
+     - Extracted all 8 National Advisory Board scholars from `private/text/NATIONAL ADVISORY BOARD.txt` (`board_type = 'advisory'`) into a dedicated `TblAdvisoryBoardSeeder.php`.
+     - Kept both seeders idempotent (checking `name` and `board_type` before inserting) and registered both `TblEditorialBoardSeeder::class` and `TblAdvisoryBoardSeeder::class` in `DatabaseSeeder.php` (fixing the earlier `TblEditorialBordSeeder` typo).
+     - Seeded the database (`tbl_editorial_board` now holds `29` total active scholars: `21` `editorial` + `8` `advisory`).
+
+2. **Plagiarism Checker Implementation Architecture Guide (`plagiarism_checker.md`):**
+   - **Where:** `public/md/plagiarism_checker.md`
+   - **What:**
+     - Documented plagiarism checker tools (`Quetext`, `DupliChecker`, `SmallSEOTools`, `PlagiarismDetector`) and contrasted three Laravel integration models (semi-automated editor workflow, automated API/queue/webhook integration, and local `tbl_books` duplicate detection) with a phased roadmap.
+
+---
+
 ### [Version 1.12.05] (Shared Sidebars, Download Category Dropdown, Advisory Board & Color Palette)
 
 #### 🎯 Highlights:
@@ -450,8 +498,10 @@ booknest/
 │   │   ├── Controllers/
 │   │   │   ├── Panel/
 │   │   │   │   ├── AuthController.php            # Handles admin login, session verification, and logout
-│   │   │   │   ├── BookController.php            # Admin CRUD for publications/manuscripts (upload PDF, edit, toggle active)
-│   │   │   │   └── DashboardController.php       # Admin dashboard KPI metrics, article summary, and stats
+│   │   │   │   ├── BookController.php            # Admin CRUD for publications/manuscripts & plagiarism verification logging
+│   │   │   │   ├── DashboardController.php       # Admin dashboard KPI metrics, article summary, and stats
+│   │   │   │   ├── EditorialBoardController.php  # Admin CRUD for editorial, advisory, overseas & review board scholars
+│   │   │   │   └── PlagiarismController.php      # Dedicated plagiarism checker workbench & screening queue
 │   │   │   └── Web/
 │   │   │       ├── DashboardController.php       # Public static pages (home, board, aboutUs, privacy, guidelines, contact)
 │   │   │       └── BookController.php            # Public publication/manuscript listing, search, and detail viewer
@@ -468,7 +518,8 @@ booknest/
 │   │   └── User.php                              # Administrative user model
 │   └── Services/
 │       ├── CommonService.php                     # General utility service (UUID v4 generator)
-│       └── FileUploadService.php                 # Reusable file upload, replacement, deletion, and validation logic
+│       ├── FileUploadService.php                 # Reusable file upload, replacement, deletion, and validation logic
+│       └── PlagiarismService.php                 # Shared external plagiarism checker tools & verification status definitions
 ├── bootstrap/
 │   └── app.php                                   # Application configuration, routing setup (web, panel, console), and middleware aliases
 ├── database/
@@ -480,11 +531,13 @@ booknest/
 │   │   ├── 2026_05_13_100940_create_tbl_contact_messages_table.php
 │   │   ├── 2026_06_07_155254_add_user_fields_to_tbl_users_table.php
 │   │   ├── 2026_11_07_183626_create_tbl_editorial_board_table.php
-│   │   └── 2026_11_15_113329_add_published_at_to_tbl_books_table.php
+│   │   ├── 2026_11_15_113329_add_published_at_to_tbl_books_table.php
+│   │   └── 2026_12_19_114500_add_plagiarism_fields_to_tbl_books_table.php
 │   └── seeders/                                  # Seeders:
 │       ├── DatabaseSeeder.php                    # Master seeder caller
+│       ├── TblAdvisoryBoardSeeder.php            # Seeds 8 national advisory board scholars (idempotent)
 │       ├── TblBooksSeeder.php                    # Seeds research books and publications
-│       ├── TblEditorialBoardSeeder.php           # Seeds 28 editorial & advisory board scholars (idempotent)
+│       ├── TblEditorialBoardSeeder.php           # Seeds 21 editorial board scholars (idempotent)
 │       └── TblUserSeeder.php                     # Seeds default administrative user
 ├── private/
 │   ├── assets/                                   # Official PDF & DOCX source files
@@ -501,6 +554,7 @@ booknest/
 │   │       └── vendors/                          # KeenIcons, KTUI, ApexCharts libraries
 │   ├── md/                                       # Project documentation:
 │   │   ├── colour.md                             # Shortest 13-color website palette & design tokens
+│   │   ├── plagiarism_checker.md                 # Plagiarism checker tools & Laravel implementation contrast
 │   │   ├── what_i_want.md                        # Complete project blueprint & functional specification
 │   │   └── version.md                            # This changelog & developer roadmap
 │   └── uploads/
@@ -555,11 +609,19 @@ booknest/
 │       │   ├── dashboard.blade.php               # Admin overview with KPI cards, charts & quick actions
 │       │   ├── auth/
 │       │   │   └── signin.blade.php              # Metronic classic sign-in page
-│       │   └── books/                            # Publication management CRUD views:
-│       │       ├── create.blade.php              # Add new manuscript/book with PDF upload
-│       │       ├── edit.blade.php                # Edit manuscript metadata & file
-│       │       ├── index.blade.php               # Publications datatable with status toggles
-│       │       └── show.blade.php                # Publication detailed preview
+│       │   ├── board/                            # Editorial board management CRUD views:
+│       │   │   ├── _form.blade.php               # Shared scholar form partial with validation
+│       │   │   ├── create.blade.php              # Add new editorial/advisory board scholar
+│       │   │   ├── edit.blade.php                # Edit board scholar profile
+│       │   │   ├── index.blade.php               # Board members table with type filters & status toggles
+│       │   │   └── show.blade.php                # Board scholar detailed profile preview
+│       │   ├── books/                            # Publication management CRUD views:
+│       │   │   ├── create.blade.php              # Add new manuscript/book with PDF upload
+│       │   │   ├── edit.blade.php                # Edit manuscript metadata & file
+│       │   │   ├── index.blade.php               # Publications datatable with status & screening badges
+│       │   │   └── show.blade.php                # Publication preview & 3-step plagiarism verification card
+│       │   └── plagiarism/
+│       │       └── index.blade.php               # Plagiarism tools workbench, scratchpad & screening queue
 │       └── web/                                  # Public website views:
 │           ├── aboutUs.blade.php                 # Journal profile, aims, multidisciplinary scope & indexing
 │           ├── board.blade.php                   # Editorial Board with tabs, real-time filter & details modal

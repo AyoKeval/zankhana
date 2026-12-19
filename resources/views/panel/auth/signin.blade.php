@@ -74,17 +74,17 @@
                             Password
                         </label>
                     </div>
-                    <div class="kt-input @error('password') border-destructive @enderror" data-kt-toggle-password="true">
+                    <div class="kt-input @error('password') border-destructive @enderror">
                         <i class="ki-filled ki-key text-muted-foreground text-sm"></i>
                         <input class="grow bg-transparent text-sm text-foreground focus:outline-none min-w-0" id="password"
                             name="password" placeholder="Enter Password" type="password" required
                             autocomplete="current-password" />
-                        <button class="kt-btn kt-btn-sm kt-btn-ghost kt-btn-icon bg-transparent! -me-1.5"
-                            data-kt-toggle-password-trigger="true" type="button" aria-label="Toggle password">
-                            <span class="kt-toggle-password-active:hidden">
+                        <button class="kt-btn kt-btn-sm kt-btn-ghost kt-btn-icon bg-transparent! -me-1.5 cursor-pointer"
+                            id="togglePasswordBtn" type="button" aria-label="Toggle password" aria-pressed="false">
+                            <span id="eyeIcon">
                                 <i class="ki-filled ki-eye text-muted-foreground text-sm"></i>
                             </span>
-                            <span class="hidden kt-toggle-password-active:block">
+                            <span id="eyeSlashIcon" class="hidden">
                                 <i class="ki-filled ki-eye-slash text-muted-foreground text-sm"></i>
                             </span>
                         </button>
@@ -122,17 +122,18 @@
 
 @section('scripts')
     <script>
-        // Password toggle fallback in case KTUI toggle needs instant client fallback
-        const toggleBtn = document.querySelector('[data-kt-toggle-password-trigger="true"]');
-        if (toggleBtn) {
-            toggleBtn.addEventListener('click', function(e) {
-                const wrapper = this.closest('[data-kt-toggle-password="true"]');
-                const input = wrapper ? wrapper.querySelector('input') : null;
-                if (input) {
-                    const isPassword = input.type === 'password';
-                    input.type = isPassword ? 'text' : 'password';
-                    wrapper.classList.toggle('kt-toggle-password-active', isPassword);
-                }
+        const toggleBtn = document.getElementById('togglePasswordBtn');
+        const passwordInput = document.getElementById('password');
+        const eyeIcon = document.getElementById('eyeIcon');
+        const eyeSlashIcon = document.getElementById('eyeSlashIcon');
+
+        if (toggleBtn && passwordInput && eyeIcon && eyeSlashIcon) {
+            toggleBtn.addEventListener('click', function() {
+                const isHidden = passwordInput.type === 'password';
+                passwordInput.type = isHidden ? 'text' : 'password';
+                eyeIcon.classList.toggle('hidden', isHidden);
+                eyeSlashIcon.classList.toggle('hidden', !isHidden);
+                toggleBtn.setAttribute('aria-pressed', String(isHidden));
             });
         }
     </script>

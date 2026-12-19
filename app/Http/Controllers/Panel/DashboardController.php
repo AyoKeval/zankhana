@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Panel;
 
 use App\Http\Controllers\Controller;
 use App\Models\Book;
+use App\Models\EditorialBoard;
 use Illuminate\Http\Request;
 
 class DashboardController extends Controller
@@ -48,6 +49,14 @@ class DashboardController extends Controller
                     'color' => 'info',
                     'badge' => 'Activity',
                     'sub' => 'All Time',
+                ],
+                [
+                    'title' => 'Board Members',
+                    'value' => EditorialBoard::where('is_active', 1)->count(),
+                    'icon' => 'people',
+                    'color' => 'primary',
+                    'badge' => 'Active',
+                    'sub' => 'Editorial & Advisory',
                 ],
             ],
         ]);
